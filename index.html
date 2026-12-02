@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Técnico DeLaval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#eef1f4,#0d131a);--card:light-dark(#fff,#151d27);--ink:light-dark(#0f1a26,#e4ebf3);--mut:light-dark(#536273,#93a3b5);--line:light-dark(#d5dce4,#26323f);--blue:#0b3a75;--deep:#072650;--led:#ff4b3a;--warn:#ffc21a;--ok:light-dark(#11804a,#4fd08a);--acc:light-dark(#0b56b3,#7fb6ff)}
+:root{--bg:#0d0d0d;--card:#161616;--ink:#eef0ee;--mut:#9aa39d;--line:#2a2a2a;--acc:#5aa2ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.top{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.intro p.lead{color:#cfe0f5;max-width:46ch;margin:14px 0 20px}
+.srch input{width:100%;font:16px Poppins,sans-serif;padding:13px 16px;border-radius:10px;border:1px solid #5d82b3;background:#0a2e5c;color:#fff}
+.srch input::placeholder{color:#90acd0}
+.panel{background:linear-gradient(170deg,#e9edf1,#b9c2cc 60%,#d8dee4);border-radius:18px;padding:18px;box-shadow:0 18px 40px #0007,inset 0 1px 0 #fff;color:#1b2633}
+.lcd{background:#0c0f12;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:inset 0 3px 10px #000}
+#lcd{font:clamp(40px,7vw,58px)/1 'Share Tech Mono',monospace;color:var(--led);text-shadow:0 0 12px #ff4b3a99;letter-spacing:.06em}
+.leds{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#aab4be}
+.leds span{display:flex;align-items:center;gap:7px}
+.leds i{width:9px;height:9px;border-radius:50%;background:#333b43}
+.leds i.on{background:var(--led);box-shadow:0 0 8px var(--led)}
+.leds i.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{background:#333b43;box-shadow:none}}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px;margin-top:16px}
+.key{min-height:50px;border:0;border-radius:9px;background:linear-gradient(#fbfcfd,#d9dfe5);box-shadow:0 2px 0 #8d98a4,0 3px 6px #0003;font-weight:800;font-size:16px;color:#1b2633}
+.key[aria-pressed=true]{background:linear-gradient(#ffe7e3,#ffc9c0);box-shadow:inset 0 2px 4px #0003}
+.key.hide,.chip.hide{display:none}
+.syms{margin-top:clamp(22px,3vw,34px)}
+.syms h2{font-size:17px;font-weight:600;color:#cfe0f5;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #5d82b3;background:#0a2e5c;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.none{color:#cfe0f5;display:none}
+.empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.empty div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.empty b{display:block;font-size:18px;margin-bottom:4px}
+.dh{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.mini{font:30px/1 'Share Tech Mono',monospace;color:var(--led);background:#0c0f12;border-radius:8px;padding:10px 14px;white-space:nowrap}
+.dh h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.dh p{margin:8px 0 0;max-width:66ch}
+.run{display:inline-block;margin-top:10px!important;font-weight:600;font-size:14px;padding:4px 10px;border-radius:6px;background:light-dark(#e3ebf6,#1d2b3d);color:var(--acc)}
+.alert{margin:18px 0 0;padding:12px 14px;border-radius:10px;background:light-dark(#fff4cf,#3a2f0a);border-left:5px solid var(--warn);font-size:15px}
+.ask{margin-top:24px}
+.ask h3{font-size:20px;margin-bottom:12px}
+.ask button{border:2px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 18px;min-height:48px;margin:0 8px 8px 0;font-weight:600}
+.prog{margin:26px 0 12px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.causes{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:820px}
+.cz{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cz.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ch{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:14px 16px;min-height:56px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line)}
+.cur .n{background:var(--acc);color:var(--card)}
+.skip .n{background:transparent;border:2px solid var(--line);color:var(--mut)}
+.skip .ct{color:var(--mut);text-decoration:line-through}
+.ct{font-weight:600;flex:1}
+.cb{padding:0 16px 16px 58px}
+.cb ul{margin:0 0 12px;padding-left:18px}.cb li{margin:4px 0}
+.el{font-size:14px;margin:0 0 12px;color:light-dark(#7a5500,#ffd56a)}
+.tk{border:0;background:light-dark(#e3ebf6,#1d2b3d);color:var(--acc);font-weight:600;border-radius:6px;padding:1px 7px;font-size:15px;white-space:nowrap}
+.info{background:light-dark(#f3f6f9,#0f1720);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+.info ol{margin:6px 0 0;padding-left:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{border:0;border-radius:9px;padding:11px 16px;min-height:46px;font-weight:600}
+.yes{background:var(--ok);color:var(--card)}
+.no{background:var(--line)}
+.end{margin-top:18px;max-width:820px;border-radius:14px;padding:18px;border:2px solid}
+.end.good{border-color:var(--ok)}.end.bad{border-color:var(--led)}
+.end h3{font-size:21px;margin-bottom:6px}
+.end button{margin-top:10px;border:0;border-radius:9px;padding:11px 16px;min-height:46px;font-weight:600;background:var(--acc);color:var(--card)}
+.tip{margin-top:16px;font-size:15px;color:var(--mut);max-width:820px}
+.ref{background:var(--card);border-top:1px solid var(--line)}
+.ref h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.tabs button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:10px 16px;min-height:44px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pane{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ol,.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:800;white-space:nowrap}
+.k{font-weight:600;background:var(--line);border-radius:4px;padding:0 5px;font-size:14px;white-space:nowrap}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut)}
+.eqbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.eqs{display:flex;gap:8px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
+.eq{flex:none;border:1px solid #5d82b3;background:#0a2e5c;color:#fff;border-radius:9px;padding:8px 14px;min-height:44px;font-size:14px}
+.eq[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:600}
+.asst{background:light-dark(#dfe7f1,#111b27)}
+.asst h2{font-size:clamp(24px,3.2vw,32px)}
+.sub{color:var(--mut);margin:6px 0 16px;max-width:62ch}
+.log{display:flex;flex-direction:column;gap:10px;max-width:820px;max-height:60vh;overflow-y:auto;padding:2px}
+.msg{padding:11px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg img{display:block;max-width:180px;border-radius:8px;margin-bottom:6px}
+.msg .go2{display:inline-block;margin-top:8px;border:0;border-radius:8px;padding:9px 14px;min-height:42px;background:var(--acc);color:var(--card);font-weight:600}
+.msg.err{border-color:var(--led)}
+.ask2{display:flex;gap:8px;align-items:flex-end;max-width:820px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.ask2 textarea{flex:1;border:0;background:transparent;color:var(--ink);font:16px/1.4 Poppins,sans-serif;resize:none;padding:8px;min-height:44px}
+.ask2 textarea:focus{outline:none}.ask2:focus-within{border-color:var(--acc)}
+.btns{display:flex;gap:6px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.ic.rec{background:var(--led);border-color:var(--led)}
+.go{border:0;border-radius:10px;padding:0 18px;height:44px;background:var(--blue);color:#fff;font-weight:600}
+.go:disabled{opacity:.5}
+.pre{position:relative;display:inline-block;margin-top:12px}.pre img{max-height:110px;border-radius:10px;display:block}
+.pre button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--bg)}
+/* início (estilo G-Alard-Tec) */
+#vHome{min-height:100vh;padding:calc(22px + env(safe-area-inset-top,0px)) max(5vw,18px) 40px}
+.hw{max-width:780px;margin:0 auto}
+.mast{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mast span{color:var(--acc)}
+.hello{font-size:clamp(28px,7vw,38px);font-weight:800;margin:14px 0 4px}
+.hsub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.hname{display:flex;gap:8px;margin:0 0 18px}
+.hname input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:16px Poppins,sans-serif}
+.hbars{display:grid;grid-template-columns:minmax(0,1fr)}
+.hs{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:54px}
+.hs:focus-within{border-color:var(--acc)}
+.hs svg{flex:none;color:var(--mut)}
+.hs input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:16px Poppins,sans-serif;min-height:52px}
+.hask{display:flex;align-items:center;gap:8px;border:0;border-radius:14px;background:#1e3a66;color:#fff;font-weight:600;padding:0 16px;min-height:54px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:138px;transition:transform .1s}
+.tile:active{transform:scale(.97)}
+.tile svg{color:var(--c)}
+.tile .t{font-weight:700;font-size:16px;line-height:1.2}
+.tile .s{font-size:12.5px;color:var(--mut);line-height:1.35}
+.hres{margin-top:18px;display:grid;gap:18px}
+.hsec h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.hr{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--acc));border-radius:12px;padding:11px 14px;margin-bottom:8px}
+.hr b{display:block;font-size:15px}
+.hr span{display:block;font-size:13px;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.back{border:1px solid #5d82b3;background:#0a2e5c;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+/* manuais de referência */
+.rlist{display:grid;gap:12px;max-width:900px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rc h3{font-size:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pg{font:600 13px Poppins,sans-serif;background:light-dark(#e3ebf6,#1d2b3d);color:var(--acc);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.rc p{margin:8px 0 0;white-space:pre-wrap}
+.rc .lk{margin-top:10px;border:0;background:none;color:var(--acc);font-weight:600;padding:6px 0;min-height:40px}
+.toc{display:grid;gap:4px;max-width:900px;columns:2 320px;display:block}
+.toc button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 4px;min-height:44px;break-inside:avoid}
+.toc button span:last-child{color:var(--mut);font-size:14px;white-space:nowrap}
+.rnote{color:var(--mut);font-size:14px;max-width:70ch;margin:0 0 16px}
+/* navegação principal */
+.nav{display:flex;gap:6px;background:#0a2e5c;border-radius:12px;padding:4px}
+.nav button{border:0;background:transparent;color:#cfe0f5;border-radius:9px;padding:8px 16px;min-height:42px;font-weight:600}
+.nav button[aria-selected=true]{background:#fff;color:var(--blue)}
+[hidden]{display:none!important}
+/* anotações */
+.nt-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.nt-head input{flex:1;min-width:200px;font:16px Poppins,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #5d82b3;background:#0a2e5c;color:#fff}
+.nt-head input::placeholder{color:#90acd0}
+.btn{border:0;border-radius:10px;padding:0 18px;min-height:46px;font-weight:600;background:var(--warn);color:#1b2633}
+.btn.sec{background:var(--line);color:var(--ink)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.red{background:transparent;border:2px solid var(--led);color:var(--led)}
+.btn:disabled{opacity:.5}
+.count{color:#cfe0f5;font-size:14px}
+.list{display:grid;gap:12px;max-width:900px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;width:100%;display:grid;gap:6px}
+.card h3{font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.ex{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:6px;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.tag{font-size:13px;background:light-dark(#e3ebf6,#1d2b3d);color:var(--acc);border-radius:6px;padding:1px 8px}
+mark{background:#ffe27a;color:#1b2633;border-radius:3px;padding:0 2px}
+.form{display:grid;gap:14px;max-width:820px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fl{display:grid;gap:5px;font-size:14px;font-weight:600}
+.fl input,.fl textarea,.fl select{font:16px/1.45 Poppins,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:400}
+.fl textarea{min-height:200px;resize:vertical}
+.fl small{font-weight:400;color:var(--mut)}
+.photos{display:flex;flex-wrap:wrap;gap:10px}
+.ph{position:relative}
+.ph img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
+.ph button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--bg)}
+.addph{width:96px;height:96px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mut);cursor:pointer;padding:6px}
+.factions{display:flex;gap:10px;flex-wrap:wrap}
+.det h2{font-size:clamp(24px,3.4vw,34px)}
+.det .body{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;max-width:820px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:820px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:9;padding:16px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lock{max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+.msgline{font-size:14px;color:var(--mut)}
+.msgline.err{color:var(--led)}
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#000;background:#fff;font:12pt/1.45 Poppins,Arial,sans-serif}
+  #print h1{font-size:20pt;margin:0 0 4pt}
+  #print .pm{display:grid;grid-template-columns:1fr 1fr;gap:2pt 16pt;margin:8pt 0 12pt;font-size:11pt;border-top:2pt solid #0b3a75;border-bottom:1pt solid #999;padding:6pt 0}
+  #print .pb{white-space:pre-wrap}
+  #print .pg{display:grid;grid-template-columns:1fr 1fr;gap:8pt;margin-top:12pt}
+  #print .pg img{width:100%;max-height:8cm;object-fit:contain;break-inside:avoid}
+  #print .pf{margin-top:24pt;font-size:9pt;color:#555}
+  #print .sig{margin-top:36pt;display:grid;grid-template-columns:1fr 1fr;gap:24pt}
+  #print .sig div{border-top:1pt solid #000;padding-top:3pt;font-size:10pt}
+}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cb{padding-left:16px}.keys{grid-template-columns:repeat(4,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut);font-weight:400}}
+@media(prefers-reduced-motion:reduce){.leds i.blink{animation:none}.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section id="vHome">
+  <div class="hw">
+    <div class="mast">Técnico <span>DeLaval</span> · apoio de campo</div>
+    <h1 class="hello" id="hHello">Olá, Thiago!</h1>
+    <p class="hsub">O que vamos resolver hoje?</p>
+    <div class="hbars">
+      <label class="hs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="Buscar ou perguntar: AL41, F76, Limp…" aria-label="Buscar em tudo"></label>
+      
+    </div>
+    <div class="hres" id="hRes" hidden aria-live="polite"></div>
+    <div class="tiles" id="tiles"><button class="tile" data-go="c200" style="--c:#ef4444"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 10h2M11 10h2"/></svg><span class="t">C200 · Limpeza</span><span class="s">Alarmes AL e diagnóstico passo a passo</span></button><button class="tile" data-go="vpr200" style="--c:#22c55e"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></svg><span class="t">VPR200 · Teste ISO</span><span class="s">Limites, fórmulas e pontos de medição</span></button><button class="tile" data-go="mpc" style="--c:#38bdf8"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v4H8zM8 15h2M12 15h2M16 15h0M8 18h2M12 18h2"/></svg><span class="t">MPC580 / 680</span><span class="s">Comandos F, parâmetros e erros</span></button><button class="tile" data-go="asst" style="--c:#a78bfa"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span class="t">Assistente IA</span><span class="s">Pergunte, fale ou mande foto do painel</span></button><button class="tile" data-go="notas" style="--c:#f97316"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg><span class="t">Anotações</span><span class="s">Atendimentos, fotos e relatórios</span></button><button class="tile" data-go="nova" style="--c:#eab308"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span class="t">Nova anotação</span><span class="s">Registrar um atendimento agora</span></button></div>
+  </div>
+</section>
+<header class="band top" id="topband">
+  <div class="wrap eqbar">
+    <button class="back" id="back" aria-label="Voltar ao início">← Início</button>
+    <b class="brand">Técnico DeLaval</b>
+  </div>
+
+  <div id="vDiagTop">
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Qual alarme aparece no mostrador?</h1>
+      <p class="lead">Toque no código e siga as causas na ordem até resolver. Sem código? Escolha o sintoma logo abaixo.</p>
+      <label class="srch"><input id="q" type="search" placeholder="Buscar: água, fusível, temperatura…" aria-label="Buscar problema"></label>
+    </div>
+    <div class="panel">
+      <div class="lcd"><span id="lcd">--:--</span>
+        <div class="leds"><span><i id="lA"></i>Alarme</span><span><i id="lP"></i>Programa</span></div>
+      </div>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
+  <div class="wrap syms">
+    <h2>Sem código no mostrador</h2>
+    <div class="chips" id="syms"></div>
+    <p class="none" id="none">Nada encontrado. Tente outra palavra, como “dreno”, “aquecedor” ou “bomba”.</p>
+  </div>
+  </div>
+
+  <div id="vAsstTop" hidden>
+    <div class="wrap">
+      <h1>Assistente IA</h1>
+      <p class="lead" style="color:#cfe0f5;max-width:60ch;margin:12px 0 0">Responde com base nos manuais C200, VPR200 (teste ISO) e MPC580/680, sempre citando a página. Escreva, fale ou mande foto.</p>
+    </div>
+  </div>
+
+  <div id="vRefTop" hidden>
+    <div class="wrap">
+      <h1 id="rTitle"></h1>
+      <p class="lead" id="rLead" style="color:#cfe0f5;max-width:62ch;margin:12px 0 18px"></p>
+      <label class="srch"><input id="rq" type="search" aria-label="Buscar no manual"></label>
+      <p class="count" id="rCount" style="margin-top:12px"></p>
+    </div>
+  </div>
+
+  <div id="vNotasTop" hidden>
+    <div class="wrap">
+      <h1>Anotações técnicas</h1>
+      <p class="lead" style="color:#cfe0f5;max-width:60ch;margin:12px 0 0">Registre cada atendimento com fotos, transforme em relatório e encontre depois por cliente, equipamento, código ou qualquer palavra.</p>
+      <div class="nt-head" id="ntHead" hidden>
+        <input id="nq" type="search" placeholder="Buscar: cliente, AL41, bomba, pulsador…" aria-label="Buscar anotações">
+        <button class="btn" id="nNew">+ Nova anotação</button>
+      </div>
+      <p class="count" id="nCount"></p>
+    </div>
+  </div>
+</header>
+
+<main id="vDiag">
+  <section class="band" id="refBand" hidden><div class="wrap" id="rBox"></div></section>
+  <section class="band asst" id="asst">
+    <div class="wrap">
+      <h2>Assistente de diagnóstico</h2>
+      <p class="sub">Descreva o que está acontecendo, fale pelo microfone ou mande uma foto do painel. Ele responde com base nos manuais: C200, VPR200 (teste ISO) e MPC580/680, sempre citando a página.</p>
+      <div class="log" id="log"><div class="msg a">Olá! Qual é o problema? Ex.: “mostrador com AL 41 e a água não sobe” ou “qual o limite do Limp no teste ISO?”.</div></div>
+      <div class="pre" id="pre" hidden><img id="preimg" alt="Foto anexada"><button id="prex" aria-label="Remover foto">×</button></div>
+      <form class="ask2" id="f">
+        <textarea id="msg" rows="2" placeholder="Descreva o problema…" aria-label="Descreva o problema"></textarea>
+        <div class="btns">
+          <button type="button" id="mic" class="ic" hidden aria-label="Falar">🎤</button>
+          <label class="ic" aria-label="Anexar foto">📷<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+          <button type="submit" id="send" class="go">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="band" id="diag" aria-live="polite"></section>
+  <section class="band ref" id="c200ref">
+    <div class="wrap">
+      <h2>Consulta rápida</h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="pane" id="pane"></div>
+    </div>
+  </section>
+</main>
+
+<main id="vNotas" hidden>
+  <section class="band">
+    <div class="wrap" id="nBox"></div>
+  </section>
+</main>
+
+<footer>Técnico DeLaval — ferramenta de apoio de campo, sem vínculo oficial com a DeLaval. Conteúdo do equipamento C200 baseado no manual interno DeLaval “Unidade de limpeza C200/C200 Combi, versão 1.51” (2010). O assistente também consulta o treinamento “VPR200 – Teste ISO” (2022) e o manual “Controladores de ponto de ordenha MPC580 e MPC680” (2010). A instalação elétrica deve ser feita por eletricista qualificado.</footer>
+
+<div id="print"></div>
+
+<script>
+{
+const API='https://ophydiyzvbvilhkmcwuh.supabase.co/functions/v1/';
+const OUT={0:'Desliga todas as saídas',1:'Contator da bomba de leite',2:'Contator da bomba de vácuo',3:'Contator do aquecedor — antes de ativar, confirme que a água cobre os elementos de aquecimento',4:'Contator do resfriador de placas',5:'Reciclagem da água',6:'Válvula de drenagem automática',7:'Água quente',8:'Água quente + detergente',9:'Água fria',10:'Água fria + desinfetante',11:'Válvula piloto, drenagem/circulação',12:'Válvula piloto, pulso de água de lavagem',13:'Válvula piloto, pulso de ar de lavagem',14:'Bomba de dosagem de detergente',15:'Bomba de dosagem de detergente',16:'Bomba de dosagem de detergente',17:'Reservado para bomba de circulação',23:'Válvula de sucção do injetor de ar',24:'Injetor de ar do pulso de lavagem adicional'};
+const INP={1:'Nível inferior do reservatório',2:'Nível superior do reservatório',3:'Sensor de dosagem (1 = produto detectado). Combi sem sensor de dosagem: nível intermediário',4:'Intertravamento — iniciar limpeza da instalação',5:'Intertravamento — iniciar ordenha',6:'Intertravamento — iniciar limpeza do tanque de leite',7:'Nível do detergente alcalino (1 = acima, 0 = abaixo). Combi com sensor de dosagem: nível intermediário',8:'Nível do detergente ácido (1 = acima, 0 = abaixo)',9:'Nível do desinfetante (1 = acima, 0 = abaixo)'};
+const FUS={F1:'F1 · 1,6 A lento — circuitos de 5 V (CPU), interruptores de nível do detergente; na placa nova, também o sensor de temperatura.',F2:'F2 · 2 A lento — circuitos de 12 V, sensores de intertravamento; na placa nova, também Trombone e bombas de detergente.',F3:'F3 · placa antiga: 1,6 A lento, motores das bombas de detergente. Placa nova: 6,3 A lento, 230 VCA e circuitos de saída.'};
+const HOW80='Select até o LED Program → Clear → navegue até P80 → Clear (mostra 1-0) → Increase até a saída → Store ativa (x-1) e confira se o componente responde → Store de novo desativa todas.';
+const HOW81='Select até o LED Program → Clear → navegue até P81 → Clear (mostra a entrada 1 e o estado) → Increase para as próximas → Clear volta aos parâmetros.';
+const EL='Parte elétrica: isole a alimentação da unidade e da caixa de controle do tanque antes de abrir a caixa (alimentação de duas direções).';
+const RES='Meça a resistência de aquecimento com ohmímetro: 34–39 Ω = OK; 0 Ω = quebrada (conforme o manual).';
+const VAC={c:'Mangueira de sinal de vácuo entupida ou danificada',a:['Verifique e substitua a mangueira se necessário.']};
+const DIA={c:'Diafragma da válvula de 3 vias danificado',a:['Substitua o diafragma.']};
+
+const D=[
+{id:'al1',code:'AL1',t:'Temperatura baixa da água de retorno',m:'A água de retorno não chegou à temperatura mínima (P10, padrão 40 °C) no fim da circulação. O mostrador fica travado no último valor até o fim da limpeza.',run:'Limpeza continua',c:[
+ {c:'Contator do aquecedor não ativa',a:['Confira P54 (0 = sem aquecedor, 1 = interno, 2 = externo) e o valor de P10.','Teste o contator com P80-3.']},
+ {c:'Elemento aquecedor interrompido',el:1,a:[RES]},
+ {c:'Água quente do fornecimento muito fria',a:['Verifique a caldeira / aquecedor de água da propriedade.']},
+ {c:'Sensor de temperatura de saída com defeito',a:['Siga o diagnóstico do AL17.']},
+ {c:'Fusível do aquecedor queimado (curto no aquecedor)',el:1,a:['Substitua o aquecedor.']},
+ {c:'Sensor de temperatura de retorno com defeito',a:['Siga o diagnóstico do AL18.']}]},
+{id:'al2',code:'AL2',t:'Falha na dosagem de detergente',m:'O detergente não foi dosado como esperado — normalmente reservatório vazio.',run:'Limpeza continua, mas sem detergente suficiente',tip:'Depois de trocar o recipiente de detergente, ligue a bomba no modo manual para encher o sistema de dosagem (aba Painel › Bomba manual).',c:[
+ {c:'Reservatório de detergente vazio',a:['Reponha o detergente.']},
+ {c:'Interruptor de nível do reservatório com falha',a:['Leia os interruptores em P81-7 (alcalino), P81-8 (ácido) e P81-9 (desinfetante).']},
+ {c:'Bomba de dosagem parada',el:1,a:['Teste as bombas com P80-14, P80-15 e P80-16.','Verifique o fusível F3.']},
+ {c:'Mangueira peristáltica gasta ou rígida',a:['Substitua a mangueira e lubrifique com graxa de silicone.']},
+ {c:'Mangueira de produto entupida',a:['Verifique e desobstrua a mangueira de produto.']},
+ {c:'Vazamento de ar na conexão da mangueira peristáltica',a:['Verifique o bocal e a mangueira.']}]},
+{id:'al5',code:'AL5',t:'Configuração de parâmetro perdida',m:'Um parâmetro perdeu o valor gravado; o programa segue usando o valor padrão dele.',run:'Limpeza continua com valor padrão',tip:'Dica: guarde uma ficha com os parâmetros de cada instalação para reprogramar rápido.',c:[
+ {c:'Soma de verificação dos parâmetros corrompida',a:['Vá ao P61 e grave 1 (restaurar configuração): todos os parâmetros voltam ao padrão.','Desative o alarme com Clear.','Reprograme os parâmetros da instalação, inclusive o P50 (programa de limpeza) — sem ele a limpeza não inicia.']}]},
+{id:'al8',code:'AL8',t:'Possível mistura de detergentes',m:'Houve tentativa de dosar um detergente (manual ou automático) quando outro tipo já tinha sido dosado.',run:'Limpeza bloqueada até desativar o alarme',danger:'Perigo: nunca misture detergente alcalino com ácido, nem ácido com base clorada — libera gases tóxicos.',c:[
+ {c:'Dosagem de outro tipo depois de uma dosagem já feita',a:['Descubra qual produto já está no sistema antes de seguir.','Se estiver no modo manual, confira o produto selecionado em Liquid Select: só ele é dosado nas próximas limpezas.','Desative o alarme com Clear para liberar o programa.']}]},
+{id:'al9',code:'AL9',t:'Falha de energia durante a limpeza',m:'A energia caiu durante a limpeza; o alarme aparece quando ela volta.',run:'Limpeza recomeça do início da fase atual',c:[
+ {c:'Queda de energia na propriedade',a:['Desative o alarme com Clear e acompanhe a fase até o fim.']},
+ {c:'Queda se repete: problema de alimentação',el:1,a:['Verifique os fusíveis externos e os circuitos de 230 V.']}]},
+{id:'al10',code:'AL10',t:'Alarme de intertravamento externo',m:'O sinal de intertravamento sumiu durante ordenha/limpeza, ou faltou ao tentar iniciar.',run:'Ordenha ou limpeza não inicia',c:[
+ {c:'Mangueira de entrada do tanque na posição errada',a:['Para ordenhar, a mangueira não pode estar na luva; para limpar, precisa estar. Confira a posição.']},
+ {c:'Sensor de intertravamento com falha',a:['Leia o sensor em P81-4 (limpeza da instalação), P81-5 (ordenha) ou P81-6 (limpeza do tanque).','Verifique o fusível F2.']},
+ {c:'Falta de energia',el:1,a:['Verifique os fusíveis externos.']},
+ {c:'Fusível F3 queimado',el:1,a:['Verifique todos os circuitos de 230 V e substitua o F3.']},
+ {c:'Mostrador e LEDs da CPU apagados',el:1,a:['Verifique o fusível F1.']}]},
+{id:'al14',code:'AL14',t:'Falha no sensor de detergente',m:'Havia líquido no sensor de dosagem no início da limpeza. Os eletrodos precisam estar secos nesse momento.',c:[
+ {c:'Água ou solução cobrindo os eletrodos',a:['Limpe a saída de drenagem no fundo do copo do sensor.','Remova depósitos de detergente e gordura de leite dos eletrodos.']},
+ {c:'Eletrodos em curto-circuito',a:['Verifique a distância entre os dois eletrodos.']},
+ {c:'Baixa capacidade da bomba de dosagem',a:['Verifique o estado da mangueira peristáltica.']}]},
+{id:'al15',code:'AL15',t:'Falha no sensor de nível inferior',m:'Durante o enchimento, a água passou do nível intermediário/superior mas o sensor de nível inferior continua desligado.',c:[
+ {c:'Sensor / pressostato de nível inferior',a:['Leia a entrada em P81-1 enquanto o reservatório enche.','Verifique a cúpula e a mangueira do pressostato.']}]},
+{id:'al16',code:'AL16',t:'Falha no sensor de nível intermediário',m:'Só C200 Combi. A água passou do nível alto com o sensor intermediário desligado.',c:[
+ {c:'Sensor / pressostato de nível intermediário',a:['Leia a entrada em P81-3 (Combi sem sensor de dosagem) ou P81-7 (Combi com sensor de dosagem).','Verifique a cúpula e a mangueira do pressostato.']}]},
+{id:'al17',code:'AL17',t:'Falha no sensor de temperatura do reservatório',m:'Sensor da água de saída aberto ou em curto.',c:[
+ {c:'Sensor quebrado ou desconectado',el:1,a:['Leia a temperatura em P82: oPEn = desconectado ou interrompido; cLod = em curto.','Confira o cabo e a conexão do sensor.']},
+ {c:'Sensor funciona, mas a leitura está desviada',a:['Faça a calibração de desvio (aba Painel › Calibrar sensor).']}]},
+{id:'al18',code:'AL18',t:'Falha no sensor de temperatura de retorno',m:'Sensor da água de retorno aberto ou em curto.',c:[
+ {c:'Sensor quebrado ou desconectado',el:1,a:['Leia a temperatura em P83: oPEn = desconectado ou interrompido; cLod = em curto.','Confira o cabo e a conexão do sensor.']},
+ {c:'Sensor funciona, mas a leitura está desviada',a:['Faça a calibração de desvio (aba Painel › Calibrar sensor).']}]},
+{id:'al41',code:'AL41',t:'Tempo limite no enchimento de água',m:'O reservatório não chegou ao nível certo dentro do tempo.',ask:{q:'O que a água está fazendo no reservatório?',o:[
+ {l:'Não enche',c:[
+  {c:'Torneira de água fechada',a:['Verifique a torneira de fornecimento.']},
+  {c:'Válvula de água entupida',a:['Verifique os filtros nas mangueiras flexível e de entrada.']},
+  {c:'Falha na saída ou na placa da CPU',el:1,a:['Teste as válvulas de água Y1–Y4 com P80-7, P80-8, P80-9 e P80-10.']},
+  {c:'Fusível F3 queimado',el:1,a:['Substitua o fusível F3.']}]},
+ {l:'Transborda',c:[
+  {c:'Falha no sensor de nível',a:['Verifique a cúpula e a mangueira do pressostato.','Teste o interruptor de nível em P81-1.']}]}]}},
+{id:'al42',code:'AL42',t:'Tempo limite no aquecimento',m:'A água de saída não chegou à temperatura programada (P11, padrão 70 °C) a tempo. Só unidades com aquecedor integrado.',c:[
+ {c:'Contator do aquecedor não ativa',a:['Confira P54 e P11.','Teste o contator com P80-3.']},
+ {c:'Elemento aquecedor interrompido',el:1,a:[RES]},
+ {c:'Sensor de temperatura de saída com defeito',a:['Siga o diagnóstico do AL17.']},
+ {c:'Fusível do aquecedor queimado (curto no aquecedor)',el:1,a:['Substitua o aquecedor.']}]},
+{id:'al43',code:'AL43',t:'Tempo limite na pulsação até o nível inferior',m:'A água não está sendo sugada do reservatório para a instalação.',c:[
+ {c:'Válvula de sucção com falha',a:['Teste a válvula de controle com P80-12.']},DIA,VAC,
+ {c:'Nível alto de água não detectado',a:['Leia o sensor em P81-2.']},
+ {c:'Temperatura de saída não alcançada',a:['Se o AL42 também aparecer, siga o diagnóstico do AL42.']},
+ {c:'Fusível F3 queimado',el:1,a:['Substitua o fusível F3.']}]},
+{id:'pulsacao',sym:1,t:'Falha na pulsação de ar',m:'Os pulsos de ar de lavagem não acontecem ou estão fracos.',c:[
+ {c:'Filtro da válvula de injeção de ar entupido',a:['Limpe ou substitua o filtro.']},
+ {c:'Falha na válvula de controle',a:['Teste com P80-13.']},DIA,VAC,
+ {c:'Fusível F3 queimado',el:1,a:['Substitua o fusível F3.']}]},
+{id:'dreno',sym:1,t:'Água vai direto para o dreno na circulação',m:'Durante a limpeza por circulação, a solução é drenada em vez de circular.',c:[
+ {c:'Falha na válvula de retorno',a:['Teste a válvula de controle com P80-11.']},DIA,VAC,
+ {c:'Falha no relé de vácuo',a:['Verifique o funcionamento do relé de vácuo (circulação/drenagem).']}]},
+{id:'semdreno',sym:1,t:'Nenhuma água vai para o dreno na circulação',m:'A drenagem prevista durante a circulação não acontece.',c:[
+ {c:'Falha na sucção de água',a:['Teste a válvula de controle com P80-23.']},DIA,VAC,
+ {c:'Fusível F2 queimado',el:1,a:['Substitua o fusível F2.']}]},
+{id:'trombone',sym:1,t:'Sem pulso do injetor de ar externo (Trombone)',m:'O injetor de ar da tubulação de leite não solta pulsos.',c:[
+ {c:'Falha na válvula do injetor de ar',a:['Teste com P80-24.']},DIA,VAC,
+ {c:'Filtro da válvula de ar entupido',a:['Limpe o filtro.']},
+ {c:'Fusível F2 queimado',el:1,a:['Substitua o fusível F2.']}]},
+{id:'apagado',sym:1,t:'Painel apagado / unidade não liga',m:'Mostrador e LEDs sem sinal.',c:[
+ {c:'Falta de energia',el:1,a:['Verifique os fusíveis externos.']},
+ {c:'Fusível F1 queimado',el:1,a:['Verifique o F1 (alimenta a CPU, o mostrador e os LEDs).']},
+ {c:'Fusível F3 queimado',el:1,a:['Verifique os circuitos de 230 V e substitua o F3.']}]},
+{id:'naoinicia',sym:1,t:'Limpeza não inicia',m:'Botão Cleaning pressionado e nada acontece.',c:[
+ {c:'Limpeza em pausa',a:['LED verde piscando = pausa. Pressione Cleaning: a limpeza recomeça do início da fase interrompida.']},
+ {c:'Programa de limpeza desligado',a:['Confira P50 (0 = desligado). Depois de um P61, o P50 precisa ser definido de novo.']},
+ {c:'Intertravamento ou alarme ativo',a:['Veja se o LED de alarme pisca; AL10 e AL8 impedem o início. Siga o diagnóstico do código.']}]},
+{id:'temperatura',sym:1,t:'Temperatura no mostrador diferente da real',m:'O sensor lê, mas com diferença em relação ao termômetro.',c:[
+ {c:'Desvio do sensor',a:['Meça com termômetro (retorno: fim da circulação; reservatório: começo da circulação) e faça a calibração de desvio (aba Painel › Calibrar sensor).','A temperatura de saída só aparece se houver sensor instalado e P54 = 1.']}]},
+{id:'dose',sym:1,t:'Volume de dosagem irregular',m:'A quantidade de detergente varia de uma limpeza para outra.',c:[
+ {c:'Mangueira da bomba vencida ou borracha envelhecida',a:['Substitua as mangueiras das bombas (a cada seis meses) e verifique a capacidade de dosagem.']},
+ {c:'Capacidade programada diferente da bomba',a:['Confira P32 (alcalino), P33 (ácido) e P34 (desinfetante). A bomba padrão DeLaval fornece 400 ml/min.']},
+ {c:'Temperatura ambiente',a:['O volume varia com a temperatura do local; refaça a verificação de volume na estação.']}]},
+{id:'parametros',sym:1,t:'Não consigo alterar parâmetros',m:'O painel não aceita mudanças.',c:[
+ {c:'Parâmetros bloqueados por código (P62 = 1)',a:['Use o código 123 (aba Painel › Parâmetro com código).']},
+ {c:'Autorização avançada ativa',a:['P1 a P83 só ficam acessíveis com P999 = 0. Volte P100 e P999 para 0.']}]}
+];
+
+const $=s=>document.querySelector(s);
+// Proteções para quando a página roda dentro de uma pré-visualização (iframe isolado), onde histórico e armazenamento local são bloqueados.
+const setHash=h=>{try{history.replaceState(null,'',h)}catch(_){}};
+const MEM={},LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return MEM[k]??null}},set:(k,v)=>{MEM[k]=v;try{localStorage.setItem(k,v)}catch(_){}},del:k=>{delete MEM[k];try{localStorage.removeItem(k)}catch(_){}}};
+const keys=$('#keys'),syms=$('#syms'),diag=$('#diag');
+keys.innerHTML=D.filter(d=>!d.sym).map(d=>`<button class="key" data-id="${d.id}" aria-pressed="false" title="${d.t}">${d.code.replace('AL','AL ')}</button>`).join('');
+syms.innerHTML=D.filter(d=>d.sym).map(d=>`<button class="chip" data-id="${d.id}" aria-pressed="false">${d.t}</button>`).join('');
+let st=null;
+
+const tok=s=>s.replace(/\b(P8[0-3](?:-\d+)?|AL\d+|F[123])\b/g,'<button class="tk" data-t="$1">$1</button>');
+function infoFor(t){
+  if(/^AL/.test(t))return null;
+  if(FUS[t])return `<b>${FUS[t]}</b><br>Identifique a placa: antiga 90514380 ou nova 92739280.`;
+  const [p,n]=t.split('-');
+  if(p==='P80')return n?`<b>P80 · saída ${n}: ${OUT[n]||'—'}</b><ol>${HOW80.split(' → ').map(x=>`<li>${x}</li>`).join('')}</ol>`:`<b>P80 · testar saídas</b>`;
+  if(p==='P81')return `<b>P81 · entrada ${n}: ${INP[n]||'—'}</b><ol>${HOW81.split(' → ').map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(p==='P82'||p==='P83')return `<b>${p} · temperatura atual do sensor de ${p==='P82'?'reservatório':'retorno'}</b><br>oPEn = desconectado ou interrompido · cLod = em curto.`;
+  return '';
+}
+const causes=()=>st.d.ask?(st.br==null?[]:st.d.ask.o[st.br].c):st.d.c;
+
+function open(id,scroll){
+  const d=D.find(x=>x.id===id);if(!d)return;
+  st={d,br:null,cur:0,skip:new Set(),ok:null,info:null};
+  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  $('#lcd').textContent=d.sym?'----':d.code.replace('AL','AL ');
+  $('#lA').className=d.sym?'':'on blink';$('#lP').className='';
+  if(location.hash!=='#'+id)setHash('#'+id);
+  render();
+  if(scroll)diag.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function render(){
+  if(!st){diag.innerHTML=`<div class="wrap empty"><div><b>1 · Leia o código</b>LED de alarme piscando? Pressione Select até ele acender: o mostrador mostra o código (o mais baixo, se houver vários).</div><div><b>2 · Siga as causas</b>Elas estão na ordem do manual. Teste, marque “Resolveu” ou passe para a próxima.</div><div><b>3 · Desative e teste</b>Pressione Clear para desativar o alarme e rode uma limpeza de teste.</div></div>`;return}
+  const d=st.d,cs=causes(),done=st.skip.size+(st.ok!=null?1:0);
+  let h=`<div class="wrap"><div class="dh">${d.sym?'':`<span class="mini">${d.code.replace('AL','AL ')}</span>`}<div><h2>${d.t}</h2><p>${d.m}</p>${d.run?`<p class="run">${d.run}</p>`:''}</div></div>`;
+  if(d.danger)h+=`<p class="alert">${d.danger}</p>`;
+  if(d.ask)h+=`<div class="ask"><h3>${d.ask.q}</h3>${d.ask.o.map((o,i)=>`<button data-br="${i}" aria-pressed="${st.br===i}" style="${st.br===i?'background:var(--acc);color:var(--card)':''}">${o.l}</button>`).join('')}</div>`;
+  if(cs.length){
+    h+=`<div class="prog"><span>${cs.length} causa${cs.length>1?'s':''} possíve${cs.length>1?'is':'l'} · ${done} verificada${done===1?'':'s'}</span><span class="bar"><i style="width:${done/cs.length*100}%"></i></span></div><ol class="causes">`;
+    h+=cs.map((c,i)=>{
+      const cur=i===st.cur&&st.ok==null,sk=st.skip.has(i),ok=st.ok===i;
+      return `<li class="cz${cur?' cur':''}${sk?' skip':''}"><button class="ch" data-c="${i}" aria-expanded="${cur}"><span class="n">${ok?'✓':i+1}</span><span class="ct">${c.c}</span></button>${cur?`<div class="cb">${c.el?`<p class="el">⚠ ${EL}</p>`:''}<ul>${c.a.map(a=>`<li>${tok(a)}</li>`).join('')}</ul>${st.info?`<div class="info">${st.info}</div>`:''}<div class="acts"><button class="yes" data-ok="${i}">Resolveu</button><button class="no" data-sk="${i}">Não é isso → próxima</button></div></div>`:''}</li>`}).join('')+'</ol>';
+    if(st.ok!=null)h+=`<div class="end good"><h3>Resolvido: ${cs[st.ok].c.toLowerCase()}</h3>Pressione Clear para desativar o alarme e faça uma limpeza de teste, conferindo as temperaturas de saída e retorno com os valores programados.<br><button data-reset>Novo diagnóstico</button> <button data-nota>Registrar nas anotações</button></div>`;
+    else if(st.skip.size===cs.length)h+=`<div class="end bad"><h3>Nenhuma causa confirmada</h3>Anote o código e o histórico de alarmes (dias, hora, PCL/tCL e fase — aba Painel) e acione a assistência técnica DeLaval. Enquanto isso, a limpeza da ordenha deve ser feita por outro método.<br><button data-reset>Recomeçar este diagnóstico</button> <button data-nota>Registrar nas anotações</button></div>`;
+  }
+  if(d.tip)h+=`<p class="tip">${tok(d.tip)}</p>`;
+  diag.innerHTML=h+'</div>';
+}
+diag.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!st)return;
+  const cs=causes();
+  if(b.dataset.br!=null){st.br=+b.dataset.br;st.cur=0;st.skip.clear();st.ok=null;st.info=null}
+  else if(b.dataset.c!=null){st.cur=+b.dataset.c;st.ok=null;st.info=null}
+  else if(b.dataset.ok!=null){st.ok=+b.dataset.ok;st.info=null}
+  else if(b.dataset.sk!=null){const i=+b.dataset.sk;st.skip.add(i);st.info=null;let n=cs.findIndex((_,j)=>!st.skip.has(j));st.cur=n<0?-1:n}
+  else if(b.dataset.t){const t=b.dataset.t;if(/^AL/.test(t)){open(t.toLowerCase(),true);return}const x=infoFor(t);st.info=st.info===x?null:x}
+  else if(b.hasAttribute('data-reset')){open(st.d.id,false);return}
+  else if(b.hasAttribute('data-nota')){
+    const d=st.d,lines=[`${d.code?d.code+' – ':''}${d.t}`];
+    if(st.br!=null)lines.push('Situação: '+d.ask.o[st.br].l);
+    cs.forEach((c,i)=>{if(st.skip.has(i))lines.push('- Verificado, não era: '+c.c)});
+    lines.push(st.ok!=null?'Causa encontrada: '+cs[st.ok].c:'Nenhuma causa confirmada — acionar assistência DeLaval.');
+    N.novaCom({equipamento:'C200 / C200 Combi',titulo:`${d.code?d.code+' – ':''}${d.t}`,texto:lines.join('\n'),tags:d.code||''});return}
+  render();
+});
+$('#vDiagTop').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id,true)});
+$('#q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let n=0;
+  document.querySelectorAll('[data-id]').forEach(b=>{const d=D.find(x=>x.id===b.dataset.id);const txt=JSON.stringify(d).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const hit=!q||txt.includes(q)||txt.includes(q.replace(/\s/g,''));b.classList.toggle('hide',!hit);if(hit)n++});
+  $('#none').style.display=n?'none':'block';
+});
+
+const li=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const TABS={
+ 'Painel':`<div class="grid">
+ <div class="box"><h3>Ver e desativar alarme</h3>${li(['Select até o LED de alarme acender — o código aparece.','Vários alarmes: mostra o mais baixo; <span class="k">Increase</span> avança, <span class="k">Decrease</span> volta.','<span class="k">Clear</span> desativa o alarme exibido.'])}</div>
+ <div class="box"><h3>Histórico de alarmes</h3>${li(['Select até o LED de alarme acender.','<span class="k">Decrease</span> mostra alarmes anteriores, do mais recente ao mais antigo.','Cada um alterna: nº no histórico → código (AL2) → dias atrás (-2) → hora (12.35) → PCL (instalação) ou tCL (tanque) → programa:fase+sequência (ex.: 3:21).'])}</div>
+ <div class="box"><h3>Alterar parâmetro</h3>${li(['Select até o LED Program acender.','<span class="k">Clear</span> → mostra P 1.','Increase/Decrease até o número (os dois juntos = rolagem rápida).','<span class="k">Clear</span> mostra o valor; ajuste.','<span class="k">Store</span> grava. <span class="k">Select</span> sai.'])}</div>
+ <div class="box"><h3>Parâmetro com código</h3>${li(['Com P62 = 1, os parâmetros pedem código. O código é sempre 123.','No modo Program, <span class="k">Clear</span> duas vezes.','Increase até 1 → Store; repita para 2 e 3.'])}</div>
+ <div class="box"><h3>Calibrar sensor (desvio)</h3>${li(['Meça com termômetro: retorno no fim da circulação; reservatório no começo da circulação. Anote a diferença e espere a limpeza terminar.','P999 = 3 (autorização avançada).','P100: Clear → Increase (COdE) → Increase → código 456 → valor 1 → Store.','P153 → Clear (0,0 °C) → grave o desvio → Store. O manual cita P153 para os dois sensores.','Volte P100 e P999 para 0.'])}</div>
+ <div class="box"><h3>Bomba de dosagem manual</h3>${li(['Unidade em modo de espera → botão <span class="k">Manual</span>.','<span class="k">Liquid Select</span> escolhe o produto.','Segure <span class="k">Pump On</span> e toque <span class="k">Store</span>: a bomba roda até 1 min enquanto Pump On estiver pressionado (LED amarelo, segundos no mostrador).','<span class="k">Manual</span> de novo volta ao automático.'])}</div>
+ <div class="box"><h3>LEDs das fases</h3>${li(['Pré-enxágue','Limpeza por circulação','Pós-enxágue 1','Desinfecção','Pós-enxágue 2','Fim da limpeza (verde)','Temporizador de início','Aquecedor'])}<p style="margin:8px 0 0">LED verde piscando = pausa. Cleaning de novo retoma do início da fase.</p></div>
+ </div>`,
+ 'Testes':`<div class="grid"><div class="box"><h3>P80 · ativar saídas</h3><table class="stack"><thead><tr><th>Nº</th><th>Saída</th></tr></thead><tbody>${Object.entries(OUT).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p>${HOW80}</p></div>
+ <div class="box"><h3>P81 · ler entradas</h3><table class="stack"><thead><tr><th>Nº</th><th>Entrada</th></tr></thead><tbody>${Object.entries(INP).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p>${HOW81}</p><h3 style="margin-top:14px">P82 / P83 · temperatura</h3><p style="margin:0">P82 = sensor do reservatório (saída); P83 = sensor de retorno. oPEn = desconectado ou interrompido; cLod = em curto.</p></div></div>`,
+ 'Fusíveis':`<p class="alert" style="margin-top:0">⚠ ${EL}</p><div class="grid" style="margin-top:16px"><div class="box"><h3>Placa de saída antiga · 90514380</h3><table class="stack"><thead><tr><th>Fusível</th><th>Protege</th></tr></thead><tbody><tr><td>F1 · 1,6 A lento</td><td>5 V da CPU, interruptores de nível do detergente líquido</td></tr><tr><td>F2 · 2 A lento</td><td>12 V, sensores de intertravamento ordenha/limpeza</td></tr><tr><td>F3 · 1,6 A lento</td><td>Motores das bombas de detergente líquido</td></tr></tbody></table></div>
+ <div class="box"><h3>Placa de saída nova · 92739280</h3><table class="stack"><thead><tr><th>Fusível</th><th>Protege</th></tr></thead><tbody><tr><td>F1 · 1,6 A lento</td><td>5 V, interruptor de nível do detergente, sensor de temperatura</td></tr><tr><td>F2 · 2 A lento</td><td>12 V, intertravamento, válvula externa (Trombone), bombas de detergente</td></tr><tr><td>F3 · 6,3 A lento</td><td>Alimentação 230 VCA e circuitos de saída</td></tr></tbody></table></div></div>`,
+ 'Manutenção':`<div class="grid"><div class="box"><h3>1 a 2 vezes por semana</h3>${li(['Confira se as bombas de dosagem estão funcionando.','Confira se há detergente suficiente nos reservatórios.'])}</div>
+ <div class="box"><h3>Duas vezes por ano</h3>${li(['Lacres: tampa, entre caixa de controle e fundo do reservatório, conduítes.','Umidade nas mangueiras de vácuo.','Mangueiras e válvulas de água; conexões dos cabos.','Trocar as mangueiras das bombas de detergente e verificar a capacidade de dosagem.','Lubrificar a mangueira peristáltica com graxa de silicone.','Trocar diafragmas das válvulas de 3 vias, se necessário.','Válvulas de água e ar do injetor de ar externo.','Máquina bem presa à parede.'])}</div>
+ <div class="box"><h3>Verificação funcional</h3>${li(['Testar entradas e saídas com P80 e P81.','Intertravamento: com a mangueira do tanque na luva, a ordenha não pode iniciar; fora da luva, a limpeza não pode iniciar.','Limpeza de teste comparando temperaturas de saída e retorno com as programadas.','Bombas: mangueiras, volume de dosagem e eletrodos do sensor de dosagem (sem depósitos).'])}</div></div>`,
+ 'Segurança':`<div class="grid"><div class="box"><h3>Produtos químicos</h3><ul><li>Nunca misture detergente alcalino com ácido, nem ácido com base clorada: libera gases tóxicos.</li><li>Detergente líquido é altamente corrosivo: luvas e óculos de proteção, sem crianças por perto.</li><li>Recipiente manual: só um na unidade, no máximo 0,8 L, conferir se está vazio antes de encher e encaixar devagar.</li><li>Detergente em pó não pode ser usado nos programas 9 e 10.</li></ul></div>
+ <div class="box"><h3>Equipamento</h3><ul><li>Instalação elétrica só por eletricista qualificado.</li><li>${EL}</li><li>Desligue a fonte externa dos contatores antes de ligá-los à placa de saída.</li><li>Tampa do reservatório pode estar quente.</li><li>Não lave a unidade com lavadora de alta pressão ou vapor.</li><li>Parafusos inferiores sempre apertados.</li></ul></div></div>`
+};
+const tabs=$('#tabs'),pane=$('#pane');
+tabs.innerHTML=Object.keys(TABS).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${k}">${k}</button>`).join('');
+const showTab=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));pane.innerHTML=TABS[k]};
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+showTab('Painel');
+const fromHash=()=>{let h='';try{h=location.hash.slice(1)}catch(_){}render();if(['notas','asst','c200','vpr200','mpc'].includes(h)){view(h,{keepHash:1});return}if(D.some(d=>d.id===h)){view('c200',{keepHash:1});open(h,false);return}view('home',{keepHash:1})};
+addEventListener('hashchange',fromHash);
+
+/* ---------- equipamentos ---------- */
+let EQ='c200';
+
+/* ---------- navegação ---------- */
+function view(v,o={}){
+  const man=v==='c200'||v==='vpr200'||v==='mpc',ref=v==='vpr200'||v==='mpc';
+  $('#vHome').hidden=v!=='home';$('#topband').hidden=v==='home';$('#vDiag').hidden=!(man||v==='asst');
+  $('#vNotasTop').hidden=v!=='notas';$('#vNotas').hidden=v!=='notas';$('#vAsstTop').hidden=v!=='asst';
+  $('#vDiagTop').hidden=v!=='c200';$('#diag').hidden=v!=='c200';$('#c200ref').hidden=v!=='c200';
+  $('#vRefTop').hidden=!ref;$('#refBand').hidden=!ref;
+  if(man)setEq(v);
+  if(!o.keepHash){let p='';try{p=location.pathname+location.search}catch(_){}setHash(v==='home'?p:'#'+v)}
+  if(v==='notas')N.entrar();
+  if(v==='home')homeRefresh();
+  if(!o.keepScroll)scrollTo(0,0);
+}
+$('#back').addEventListener('click',()=>view('home'));
+
+/* ---------- utilidades ---------- */
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function reduzir(file,max=1600,q=.82){return new Promise((ok,err)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',q);ok({media_type:'image/jpeg',data:d.split(',')[1],url:d})};im.onerror=()=>{URL.revokeObjectURL(u);err(new Error('imagem inválida'))};im.src=u})}
+
+/* ---------- assistente ---------- */
+const log=$('#log'),form=$('#f'),ta=$('#msg'),send=$('#send');
+const H=[];let img=null,busy=false;
+const bubble=(cls,html)=>{const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m};
+$('#cam').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{img=await reduzir(f,1280,.8);$('#preimg').src=img.url;$('#pre').hidden=false}catch(_){img=null}});
+$('#prex').addEventListener('click',()=>{img=null;$('#pre').hidden=true});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();form.dispatchEvent(new Event('submit',{cancelable:true}))}});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const q=ta.value.trim();if(!q&&!img)return;
+  bubble('u',(img?`<img src="${img.url}" alt="">`:'')+esc(q||'(foto do painel)'));
+  H.push({role:'user',content:q||'Analise a foto do painel em anexo.'});
+  const pic=img;img=null;$('#pre').hidden=true;ta.value='';
+  busy=true;send.disabled=true;
+  const a=bubble('a','Pensando…');
+  try{
+    const r=await fetch(API+'tecnico-delaval',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({equip:EQ==='vpr200'?'vpr200':'c200',messages:H,image:pic?{media_type:pic.media_type,data:pic.data}:undefined})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));
+    H.push({role:'assistant',content:d.reply});a.innerHTML=fmt(d.reply);
+    if(d.abrir){const x=D.find(z=>z.id===d.abrir);if(x){open(x.id,false);const b=document.createElement('button');b.className='go2';b.textContent='Abrir passo a passo: '+(x.code?x.code.replace('AL','AL ')+' · ':'')+x.t;b.onclick=()=>diag.scrollIntoView({behavior:'smooth'});a.append(document.createElement('br'),b)}}
+  }catch(err){H.pop();a.classList.add('err');a.textContent=err.message||'Não consegui responder agora. Tente de novo.'}
+  busy=false;send.disabled=false;log.scrollTop=log.scrollHeight;
+});
+function ditado(btn,alvo){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  btn.hidden=false;let rec=null,base='';
+  btn.addEventListener('click',()=>{
+    if(rec){rec.stop();return}
+    rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=true;base=alvo.value.trim();
+    rec.onresult=ev=>{let f='',p='';for(const r of ev.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));alvo.value=(base+' '+f+' '+p).replace(/\s+/g,' ').trim()};
+    rec.onend=()=>{rec=null;btn.classList.remove('rec')};rec.onerror=()=>{};
+    rec.start();btn.classList.add('rec');
+  });
+}
+ditado($('#mic'),ta);
+
+/* ---------- anotações ---------- */
+const N=(()=>{
+  const box=$('#nBox'),head=$('#ntHead'),cnt=$('#nCount'),nq=$('#nq');
+  let codigo=LS.get('td_codigo')||'',notas=[],atual=null,busca='',tmr=null,pend=null,pendDet=null;
+  const call=async(acao,extra={})=>{
+    const r=await fetch(API+'tecnico-notas',{method:'POST',headers:{'Content-Type':'application/json','x-codigo':codigo},body:JSON.stringify({acao,...extra})});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===401){LS.del('td_codigo');codigo='';throw Object.assign(new Error(d.error||'Código incorreto'),{auth:1})}
+    if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));
+    return d;
+  };
+  const dataBR=s=>s?s.split('-').reverse().join('/'):'';
+  const hl=(t,q)=>{t=esc(t);if(!q)return t;const ws=q.split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return ws.length?t.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>'):t};
+  function lock(msg){
+    head.hidden=true;cnt.textContent='';
+    box.innerHTML=`<form class="lock" id="lk"><h2 style="font-size:22px">Código da equipe</h2><p class="msgline" style="margin:0">As anotações ficam guardadas para toda a equipe. Digite o código de acesso que você recebeu.</p><label class="fl">Código<input id="lkc" type="password" autocomplete="current-password" required></label><button class="btn blue">Entrar</button><p class="msgline ${msg?'err':''}" id="lkm">${esc(msg||'')}</p></form>`;
+    $('#lk').addEventListener('submit',async e=>{e.preventDefault();codigo=$('#lkc').value.trim();$('#lkm').textContent='Verificando…';$('#lkm').className='msgline';
+      try{await call('verificar');LS.set('td_codigo',codigo);entrar()}catch(err){$('#lkm').textContent=err.message;$('#lkm').className='msgline err'}});
+  }
+  async function entrar(){if(!codigo){lock();return}if(pend){const p=pend;pend=null;editar(p);return}if(pendDet){const p=pendDet;pendDet=null;detalhe(p);return}busca='';nq.value='';lista()}
+  async function lista(){
+    head.hidden=false;atual=null;box.innerHTML='<p class="msgline">Carregando…</p>';
+    try{notas=(await call('listar',{q:busca,limite:100})).notas}catch(err){if(err.auth){lock(err.message);return}box.innerHTML=`<p class="msgline err">${esc(err.message)}</p>`;return}
+    cnt.textContent=busca?`${notas.length} resultado${notas.length===1?'':'s'} para “${busca}”`:`${notas.length} anotação${notas.length===1?'':'ões'}`;
+    if(!notas.length){box.innerHTML=`<div class="empty"><div><b>${busca?'Nada encontrado':'Nenhuma anotação ainda'}</b>${busca?'Tente outra palavra: nome do cliente, código do alarme, peça…':'Toque em “+ Nova anotação” para registrar o primeiro atendimento.'}</div></div>`;return}
+    box.innerHTML=`<div class="list">${notas.map((n,i)=>`<button class="card" data-i="${i}"><h3>${hl(n.titulo||'(sem título)',busca)}</h3><div class="meta"><span>📅 ${dataBR(n.data_servico)}</span>${n.cliente?`<span>🏠 ${hl(n.cliente,busca)}</span>`:''}${n.equipamento?`<span>⚙ ${hl(n.equipamento,busca)}</span>`:''}${n.tecnico?`<span>👤 ${hl(n.tecnico,busca)}</span>`:''}${n.fotos.length?`<span>📷 ${n.fotos.length}</span>`:''}</div><div class="ex">${hl(n.texto,busca)}</div>${n.tags?`<div class="meta">${n.tags.split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tag">${hl(t,busca)}</span>`).join('')}</div>`:''}${n.fotosUrl.length?`<div class="thumbs">${n.fotosUrl.slice(0,6).map(f=>`<img src="${f.url}" alt="" loading="lazy">`).join('')}</div>`:''}</button>`).join('')}</div>`;
+  }
+  nq.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{busca=nq.value.trim();lista()},350)});
+  box.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)detalhe(notas[+c.dataset.i])});
+  $('#nNew').addEventListener('click',()=>editar({}));
+  function detalhe(n){
+    atual=n;head.hidden=true;cnt.textContent='';scrollTo(0,0);
+    box.innerHTML=`<div class="det"><button class="btn sec" id="dv">← Voltar</button><h2 style="margin-top:16px">${esc(n.titulo||'(sem título)')}</h2><div class="meta" style="margin-top:8px"><span>📅 ${dataBR(n.data_servico)}</span>${n.cliente?`<span>🏠 ${esc(n.cliente)}</span>`:''}${n.equipamento?`<span>⚙ ${esc(n.equipamento)}</span>`:''}${n.tecnico?`<span>👤 ${esc(n.tecnico)}</span>`:''}</div>${n.tags?`<div class="meta" style="margin-top:8px">${n.tags.split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="body">${esc(n.texto||'')}</div>${n.fotosUrl.length?`<div class="gal">${n.fotosUrl.map(f=>`<img src="${f.url}" alt="Foto do atendimento">`).join('')}</div>`:''}<div class="factions" style="margin-top:18px"><button class="btn blue" id="dp">🖨 Relatório / PDF</button><button class="btn sec" id="de">Editar</button><button class="btn red" id="dx">Excluir</button></div></div>`;
+    $('#dv').onclick=lista;$('#de').onclick=()=>editar(n);$('#dp').onclick=()=>imprimir(n);
+    $('#dx').onclick=async()=>{if(!confirm('Excluir esta anotação e as fotos dela?'))return;try{await call('excluir',{id:n.id});lista()}catch(err){alert(err.message)}};
+    box.querySelectorAll('.gal img').forEach(im=>im.onclick=()=>{const l=document.createElement('div');l.className='lb';l.innerHTML=`<img src="${im.src}" alt="">`;l.onclick=()=>l.remove();document.body.append(l)});
+  }
+  function editar(n){
+    atual=n;head.hidden=true;cnt.textContent='';scrollTo(0,0);
+    const novas=[],remover=new Set();const hoje=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    box.innerHTML=`<form class="form" id="nf"><div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn sec" id="fv">← Voltar</button><h2 style="font-size:24px">${n.id?'Editar anotação':'Nova anotação'}</h2></div>
+    <div class="row"><label class="fl">Data do serviço<input name="data_servico" type="date" value="${esc(n.data_servico||hoje)}" required></label><label class="fl">Técnico<input name="tecnico" value="${esc(n.tecnico??LS.get('td_tecnico')??'')}" placeholder="Seu nome"></label></div>
+    <div class="row"><label class="fl">Cliente / fazenda<input name="cliente" value="${esc(n.cliente||'')}" placeholder="Ex.: Fazenda Santa Rita"></label><label class="fl">Equipamento<input name="equipamento" list="eqlist" value="${esc(n.equipamento||'')}" placeholder="Ex.: C200, MPC680, VPR200"><datalist id="eqlist"><option>C200 / C200 Combi</option><option>MPC580</option><option>MPC680</option><option>VPR200 – teste ISO</option><option>Bomba de vácuo</option><option>Pulsador</option></datalist></label></div>
+    <label class="fl">Título<input name="titulo" value="${esc(n.titulo||'')}" placeholder="Ex.: AL41 – água não enche" required></label>
+    <label class="fl">Anotações / relatório<small>Escreva do seu jeito ou dite pelo microfone. Depois toque em “Organizar com IA” para virar relatório.</small><textarea name="texto" id="ftx">${esc(n.texto||'')}</textarea></label>
+    <div class="factions"><button type="button" class="ic" id="fmic" hidden aria-label="Ditar">🎤</button><button type="button" class="btn sec" id="fia">✨ Organizar com IA</button><span class="msgline" id="fiam"></span></div>
+    <label class="fl">Palavras-chave<small>Separe por vírgula. Ex.: AL41, válvula, F3</small><input name="tags" value="${esc(n.tags||'')}"></label>
+    <div class="fl">Fotos<small>Até 12 por anotação. São reduzidas antes de enviar.</small><div class="photos" id="fph"></div></div>
+    <div class="factions"><button class="btn blue" id="fs">Salvar</button><span class="msgline" id="fsm"></span></div></form>`;
+    const ph=$('#fph');
+    const drawPh=()=>{const ex=(n.fotosUrl||[]).filter(f=>!remover.has(f.path));ph.innerHTML=ex.map(f=>`<div class="ph"><img src="${f.url}" alt=""><button type="button" data-rm="${esc(f.path)}" aria-label="Remover foto">×</button></div>`).join('')+novas.map((f,i)=>`<div class="ph"><img src="${f.url}" alt=""><button type="button" data-rn="${i}" aria-label="Remover foto">×</button></div>`).join('')+(ex.length+novas.length<12?`<label class="addph">📷<br>Adicionar foto<input type="file" accept="image/*" multiple hidden id="fin"></label>`:'');
+      const fin=$('#fin');if(fin)fin.onchange=async e=>{for(const f of [...e.target.files].slice(0,12-ex.length-novas.length)){try{novas.push(await reduzir(f))}catch(_){}}drawPh()}};
+    ph.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)remover.add(b.dataset.rm);else novas.splice(+b.dataset.rn,1);drawPh()});
+    drawPh();ditado($('#fmic'),$('#ftx'));
+    $('#fv').onclick=()=>n.id?detalhe(n):lista();
+    $('#fia').onclick=async()=>{const t=$('#ftx').value.trim();if(!t){$('#fiam').textContent='Escreva as anotações primeiro.';return}$('#fia').disabled=true;$('#fiam').textContent='Organizando…';
+      try{const d=await call('redigir',{texto:t,equipamento:$('#nf').equipamento.value});$('#ftx').value=d.texto;$('#fiam').textContent='Pronto. Confira e ajuste antes de salvar.'}catch(err){$('#fiam').textContent=err.message}$('#fia').disabled=false};
+    $('#nf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,nota={id:n.id};for(const k of ['data_servico','tecnico','cliente','equipamento','titulo','texto','tags'])nota[k]=f[k].value.trim();
+      LS.set('td_tecnico',nota.tecnico);$('#fs').disabled=true;$('#fsm').textContent=novas.length?'Enviando fotos…':'Salvando…';
+      try{const d=await call('salvar',{nota,novasFotos:novas.map(x=>({media_type:x.media_type,data:x.data})),removerFotos:[...remover]});detalhe(d.nota)}catch(err){if(err.auth){lock(err.message);return}$('#fsm').textContent=err.message;$('#fs').disabled=false}});
+  }
+  function imprimir(n){
+    const p=$('#print');
+    p.innerHTML=`<h1>Relatório de atendimento técnico</h1><div class="pm"><div><b>Cliente:</b> ${esc(n.cliente||'—')}</div><div><b>Data:</b> ${dataBR(n.data_servico)}</div><div><b>Equipamento:</b> ${esc(n.equipamento||'—')}</div><div><b>Técnico:</b> ${esc(n.tecnico||'—')}</div><div style="grid-column:1/-1"><b>Assunto:</b> ${esc(n.titulo||'')}</div></div><div class="pb">${esc(n.texto||'')}</div>${n.fotosUrl.length?`<h2 style="font-size:14pt;margin-top:14pt">Fotos</h2><div class="pg">${n.fotosUrl.map(f=>`<img src="${f.url}" alt="">`).join('')}</div>`:''}<div class="sig"><div>Técnico responsável</div><div>Cliente</div></div><p class="pf">Gerado pelo Técnico DeLaval em ${new Date().toLocaleString('pt-BR')}.</p>`;
+    const ims=[...p.querySelectorAll('img')];
+    Promise.all(ims.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>print());
+  }
+  return{entrar,novaCom(d){pend=d;view('notas')},abrir(n){pendDet=n;view('notas')},
+    temCodigo:()=>!!codigo,
+    async buscar(q){if(!codigo)return[];try{return(await call('listar',{q,limite:5})).notas}catch(_){return[]}}};
+})();
+
+const VPR=[{"id": "iso-o-que-e", "titulo": "O que é o teste ISO", "pag": "3", "conteudo": "Teste estático do equipamento de ordenha com base nas normas ISO 5707/6690 (comitê ISO/TC23). Verifica estabilidade de vácuo e pulsação, que dependem de: reserva efetiva, sensibilidade da regulagem, pontos de ordenha e estrutura do equipamento."}, {"id": "iso-quando", "titulo": "Quando fazer o teste ISO", "pag": "5", "conteudo": "Diagnóstico (ferramenta de venda/sondagem); entrega técnica (Experiência Padrão ISAI); pós-manutenção (Experiência Padrão ISAI)."}, {"id": "iso-tabelas-6690", "titulo": "Tabelas da norma ISO 6690 (resultado)", "pag": "4", "conteudo": "Página com as tabelas da ISO 6690:2007 (D.2 instalação, sensibilidade de regulagem e quedas de vácuo; D.6 fluxo de ar nas unidades/coletores; D.7 queda de vácuo em tetos e tampões). Imagem — consultar a página."}, {"id": "vpr-visao", "titulo": "VPR200 – visão geral", "pag": "6, 20", "conteudo": "Nova geração de equipamento para testes estáticos e dinâmicos de ordenha. Tela colorida touch, testes sem fio com vários sensores, processamento rápido e memória grande, pronto para apps DCA, DDA e PASS. Ferramenta obrigatória do técnico de serviço DeLaval; ajuda a explicar relatórios ao cliente e economiza tempo e papel."}, {"id": "wps", "titulo": "Sensor WPS (Wireless Pulsation Sensor)", "pag": "7", "conteudo": "2 portas de leitura por sensor; 2 leitores IR (frente e trás) para tacômetro (RPM) e comunicação/programação de componentes: MM25, MM27/MM27BC, Fi5 e Fi7, SM100, MPC150. Pequena tela colorida com botões."}, {"id": "wps-modos", "titulo": "Modos de operação do WPS (local/remoto)", "pag": "8", "conteudo": "Modo local (borda azul): controlado pelo próprio WPS, só checagem rápida, medições não podem ser salvas nem vão para o VPR200. Modo remoto (borda roxa): controlado pelo VPR200, dados enviados ao VPR200. O WPS não pode ir para remoto se já estiver em modo local."}, {"id": "wps-medicoes", "titulo": "Medições do WPS (ícones)", "pag": "9", "conteudo": "Pulsação, vácuo, RPM, características da regulagem, programação de componentes, configurações."}, {"id": "wps-cores", "titulo": "Cores da tela do WPS / portas", "pag": "23, 88", "conteudo": "Fundo azul = porta 1; fundo verde = porta 2; fundo vermelho = leituras instáveis; vermelho ou laranja = alarme. A porta de leitura pode ser trocada no VPR200 pelo ícone Alterar porta. Botão Esquerda/Direita alterna gráficos no WPS."}, {"id": "vpr-revenda-tecnico", "titulo": "Informação da revenda e do técnico", "pag": "10", "conteudo": "Permite cadastrar dados e logomarca da revenda (vão para os relatórios exportados) e nome, telefone e e-mail do técnico."}, {"id": "vpr-selecao-wps", "titulo": "Seleção/pareamento do sensor WPS", "pag": "11", "conteudo": "Mostra o WPS escolhido, número de série, última calibração, carga da bateria ou USB, versão de software e ROM, força do sinal e modo de operação. Acesso pelo botão de sinal."}, {"id": "vpr-wps-varios", "titulo": "Usar vários WPS / rotular sensores", "pag": "24, 92", "conteudo": "Mais WPS economizam tempo: um em cada ponto, ou ao menos um para Vm/Vr e outro para Vp. Sensores podem ser rotulados (ex.: WPS 0399 = Vp; WPS 0026 = porta 1 Vm e porta 2 Vr). Rótulo: selecione o sensor e pressione Editar."}, {"id": "vpr-funcoes", "titulo": "Funcionalidades da tela principal", "pag": "13", "conteudo": "Acesso por botões de função (ícone ou botão abaixo). Arquivos de teste (Configs) com acesso rápido aos últimos testes. Apps pelos ícones, programação de componentes pelo botão próprio, configurações pela engrenagem."}, {"id": "vpr-config", "titulo": "Configurações (engrenagem)", "pag": "14", "conteudo": "Idioma, ajuste da tela, unidade de medida (kPa, LPM, mm ou inHg, CFM, in), data e hora, impressora, ver/exportar logs, atualização de software do VPR200 e WPS, backup e restauração de dados."}, {"id": "vpr-atualizacao", "titulo": "Atualização do VPR200 e WPS", "pag": "15", "conteudo": "Dois tipos: atualização de software (mais comum, via pendrive; versão aparece no canto inferior direito da tela, ex.: 1.9.2 (2+5217cd92); disponibilizada só por responsável DeLaval) e atualização de sistema (casos pontuais, só por técnico autorizado DeLaval)."}, {"id": "fazenda-cadastro", "titulo": "Cadastro da fazenda no VPR200", "pag": "12, 16, 17", "conteudo": "Três áreas: Geral (cliente e endereço), Fazenda (equipamento instalado) e Configurações de pulsação. Usado para medições, cálculo da reserva efetiva mínima e aprovação/reprovação da pulsação. Vai para os relatórios e pode ir para o CRM de pós-venda. Deve ser exato (se não souber o componente, inserir 'outros') e verificado ANTES do início: editar depois não altera o teste em andamento."}, {"id": "alarmes-pulsacao", "titulo": "Alarmes de pulsação (limites)", "pag": "18", "conteudo": "Ajustar antes do teste conforme a máquina. Nível de vácuo: 2 kPa acima e 2 kPa abaixo do vácuo de trabalho. Relação e frequência de pulsação: 5% acima e abaixo."}, {"id": "ajuste-alarmes", "titulo": "Como obter os valores para os alarmes", "pag": "25", "conteudo": "Medir stand alone o vácuo de trabalho no ponto Vm; avaliar stand alone a pulsação (frequência e relação); altitude da fazenda (app de celular etc.); número de conjuntos; usar tampões sanitizados."}, {"id": "passo-a-passo-inicio", "titulo": "Passo a passo para iniciar o teste ISO", "pag": "19", "conteudo": "1) Instalar pontos de medição Vm, Vr, Vp, A1 e A2. 2) Cadastro da fazenda: número de coletores. 3) Habilitar Clean Disable no MPC150. 4) Pegar informações dos alarmes: vácuo de trabalho, pulsação (relação e frequência), altitude. 5) Escolher o teste: 1, 2 ou 3 bombas. 6) Conectar WPS e VPR200."}, {"id": "pontos-fluxo", "titulo": "Pontos de medição de fluxo de ar (A1, A2) – AFM3000", "pag": "21", "conteudo": "A1: na unidade final ou próximo, sempre abaixo do aerador. A2: próximo ao sensor do regulador. Entrada da bomba: na entrada da bomba."}, {"id": "pontos-vacuo", "titulo": "Pontos de medição de vácuo (Vm, Vr, Vp, Pe) – WPS", "pag": "22", "conteudo": "Vm: na unidade final ou próximo, sempre abaixo do aerador. Vr: na linha de vácuo próximo ao sensor do regulador. Vp: na linha de vácuo próximo à entrada da bomba. Pe: no escapamento da bomba."}, {"id": "performance", "titulo": "Performance da ordenha", "pag": "26", "conteudo": "Três coisas: vaca estimulada, vácuo e pulsação."}, {"id": "fluxo-requerido", "titulo": "Dimensionamento ISO – fluxo de ar necessário", "pag": "27", "conteudo": "Coletor: perdas totais 12 l/min (10 l CBQL). Pulsador: consumo médio de ar por pulsado 30 l/min (25 l CBQL). Reserva efetiva: 2–10 unidades = 200+30n l/min; >10 unidades = 500+10(n-10) l/min. Perdas no sistema de leite: 10+2n l/min."}, {"id": "tabela-iso5707", "titulo": "Tabela de demanda de vácuo ISO 5707/1996 (com válvula shut-off)", "pag": "28, 30", "conteudo": "Por nº de unidades (linha/ordenhadeira com medidor) 2,3,4,5,6,8,10,12,14,16,20: consumo de ar (A, 40 l/min por coletor) 80,120,160,200,240,320,400,480,560,640,800; reserva efetiva (B) 260,290,320,350,380,440,500,520,540,560,600; vazamento do sistema de leite (C, 10+2n) 14,16,18,20,22,26,30,34,38,42,50; perda na regulagem (D, 0,1/0,9 B) 29,32,36,39,42,49,56,58,60,62,67; vazamento da linha de ar 5/95(A+B+C+D) 20,24,28,32,36,44,52,57,63,69,80; demanda total 403,482,562,641,720,879,1037,1149,1261,1373,1596 l/min. Fórmula simplificada ALA (n=2-10: 250+80n; n>10: 1050+55(n-10)): 410,490,570,650,730,890,1050,1160,1270,1380,1600. MilkMaster extra = 100+20n. Baldes 1–5 unidades: demanda total 165,236,308,379,450. Exemplo pág. 30: 20 coletores MilkRite → precisa de +1000 L/min."}, {"id": "reserva-falta", "titulo": "Causas de falta de reserva efetiva", "pag": "29", "conteudo": "Baixa produção de vácuo; excesso de vazamento; problemas com o regulador; componentes de alto consumo instalados."}, {"id": "pulsador-tipos", "titulo": "Tipos de pulsação e pulsador", "pag": "31", "conteudo": "Pulsação simultânea ou alternada; pulsador mecânico ou eletrônico."}, {"id": "fases-pulsacao", "titulo": "Fases da pulsação (A, B, C, D)", "pag": "32", "conteudo": "Fase A: início da abertura da teteira e do fluxo de leite. Fase B: extração efetiva, fluxo máximo. Fase C: início do fechamento da teteira e diminuição do fluxo. Fase D: massagem efetiva, teteira fechada."}, {"id": "itens-pulsacao", "titulo": "Itens avaliados na pulsação", "pag": "34", "conteudo": "Fases, tamanho de fase, Bdrop, Limp, balanço, frequência, taxa (relação) e nível de vácuo na câmara de pulsação."}, {"id": "iso5707-pulsacao", "titulo": "Limites ISO 5707:2007 para pulsação + recomendação DeLaval", "pag": "35", "conteudo": "Fase B mínima 30%; fase D mínima 15% e 150 ms; relação dentro de 5% do recomendado; frequência dentro de 5 unidades de %; Limp máximo 5%; vácuo máximo na fase D 4 kPa; flutuação na fase B 4 kPa; mínimo do vácuo máximo na câmara de pulsação dentro de 2 kPa do vácuo de trabalho. Recomendação DeLaval: frequência 60 ppm, relação 65/35."}, {"id": "exemplo-60ppm", "titulo": "Valores típicos DeLaval (60 ppm, 65:35, EP100)", "pag": "36", "conteudo": "Fase A ≈15%; fase B 45–52% (ISO mín. 30%); fase C ≈10%; fase D 20–25% (ISO mín. 15% do ciclo e 150 ms)."}, {"id": "bdrop", "titulo": "Bdrop (queda na fase B)", "pag": "39, 40", "conteudo": "Flutuação do vácuo na fase B < 4 kPa."}, {"id": "limp", "titulo": "Limp", "pag": "41", "conteudo": "Diferença das somas das fases A+B entre canal 1 e canal 2 < 5%."}, {"id": "balanco", "titulo": "Balanço (B1-B2)", "pag": "42", "conteudo": "Diferença da fase B entre canal 1 e canal 2 < 5%."}, {"id": "exemplos-graficos", "titulo": "Exemplos de gráficos de pulsação (bons e com falha)", "pag": "37, 38, 43", "conteudo": "Telas reais do VPR200 com Port 1/Port 2: A%, B%, C%, D%, A+B%, MáxVkPa, Taxa CPM, DSec ms, B.DRP kPa, LIMP% e B1-B2%. Valores fora do padrão aparecem em vermelho/laranja (ex.: pág. 38 com B1-B2 2,7 e MáxV 42,1–42,6; pág. 43 com B.DRP 4,3, D 9,5% e LIMP 13,2%). Imagem — consultar a página."}, {"id": "escolha-teste", "titulo": "Escolher e iniciar o teste no VPR200", "pag": "45", "conteudo": "Na tela principal: Selecionar arquivo Config → escolher o teste → botão de início da sessão. Ou usar um dos dois botões de testes recentes na tela principal."}, {"id": "lista-testes", "titulo": "Lista dos 18 testes", "pag": "46", "conteudo": "1 Acurácia do vacuômetro; 2 Nível de vácuo do sistema; 3 Vácuo na linha de filtragem; 4 Sensibilidade da regulagem; 5 Reserva efetiva; 6 Quedas de vácuo; 7 Perdas na regulagem; 8 Vazamento no regulador; 9 Vazamento no sistema de leite; 10 Bomba de vácuo; 11 Vazamento na linha de vácuo; 12 Fluxo de ar na mangueira de leite; 13 Vácuo baixo (DuoVac); 14 Vazamento nos coletores; 15 Pulsação; 16 Queda de vácuo na pulsação; 17 Observações do técnico; 18 Recomendações/Ações."}, {"id": "fases-teste", "titulo": "Fases do teste", "pag": "47, 63, 78", "conteudo": "Fase 1 (geral): 1, 2, 3, 4, 5, 6, 10, 17, 18. Fase 2 (influencia a reserva efetiva): 7, 8, 9, 11 — complementares, identificam componentes que comprometem reserva/regulagem. Fase 3 (MPC): 12, 13, 14, 15, 16."}, {"id": "t1", "titulo": "Teste 1 – Acurácia do vacuômetro", "pag": "48", "conteudo": "Erro máximo permitido 1 kPa. 1.1 digitar o valor lido no vacuômetro; 1.2 medir com o WPS próximo ao vacuômetro; 1.3 o VPR calcula a diferença. É a referência visual do ordenhador."}, {"id": "t2", "titulo": "Teste 2 – Níveis de vácuo do sistema", "pag": "49", "conteudo": "Sensibilidade da regulagem não deve passar de 1 kPa (acima disso: consumo excessivo ou falta de reserva). 2.1 Vm com pulsadores e unidades desconectados; 2.2 Vm conectados; 2.3 Vr conectados; 2.4 Vp conectados (mais de uma bomba: medir cada uma)."}, {"id": "t3", "titulo": "Teste 3 – Vácuo na linha de filtragem", "pag": "50", "conteudo": "Só aparece se a linha de filtragem de ar estiver marcada como instalada no cadastro da fazenda. Influencia a pulsação. Medir no ponto e registrar no VPR."}, {"id": "t4", "titulo": "Teste 4 – Sensibilidade da regulagem", "pag": "51", "conteudo": "Avalia o vácuo em Vm, Vr e Vp com componentes ligados e desligados."}, {"id": "t5", "titulo": "Teste 5 – Reserva efetiva e características da regulagem", "pag": "52-58", "conteudo": "Quanto ar pode entrar sem alterar o vácuo mais de 2 kPa, com regulador funcionando. 5.1 Simulação de queda de coletores (pág. 53): medir Vm; em equipamentos ≥32 conjuntos abrir 2 unidades, as mais distantes da unidade final; admissão de ar 5–15 s. 5.2 Simulação de colocação (pág. 54): 1 ou 2 conjuntos com uma teteira aberta cada, 5–15 s. 5.3 Características da regulagem (pág. 55): sub-vácuo, sobre-vácuo e queda de vácuo todos < 2 kPa (calculado pelo VPR). 5.4 Reserva efetiva (pág. 55-58): fluxo no ponto A1 para baixar 2 kPa do vácuo de trabalho; alvo 2–10 unidades 200+30n l/min, >10 unidades 500+10(n-10) l/min; ajustar o AFM3000 até o vácuo alvo (sinal positivo), tocar '??', digitar a leitura do AFM3000, Salvar. Aprovação exige regulagem E reserva aprovadas."}, {"id": "t6", "titulo": "Teste 6 – Quedas de vácuo", "pag": "59-62", "conteudo": "Vp–Vm não pode passar de 3 kPa; Vm–Vr não pode passar de 1 kPa. Vp–Vm alto indica erro estrutural (curvas, restrições entre unidade final e bomba); Vm–Vr >1 kPa piora a resposta do regulador. 6.1 Vm, 6.2 Vr (sensor do regulador), 6.3 Vp (com várias bombas, repetir para cada)."}, {"id": "t7", "titulo": "Teste 7 – Perdas na regulagem", "pag": "64, 65", "conteudo": "Aprovado se a perda for ≤ 35 LPM ou ≤ 10% da reserva manual. Reserva manual: produção de vácuo com tudo operando exceto o regulador. Como fazer: AFM3000 até o alvo (2 kPa abaixo do vácuo de trabalho), '??', digitar leitura, Salvar; o VPR vai para uma tela de resumo com cálculos, limites e resultado (L e %)."}, {"id": "t8", "titulo": "Teste 8 – Vazamento no regulador", "pag": "66-71", "conteudo": "Só é necessário se o teste 7 reprovar. 8.1 fluxo de ar com regulador conectado (pág. 67-68: AFM3000 até alvo 2 kPa abaixo, '??', digitar, Salvar); 8.2 com regulador desconectado (pág. 70); 8.3/8.4 vazamento em LPM e % da reserva manual = diferença entre os dois (pág. 69, 71). Limite: ≤ 35 LPM ou ≤ 5% da reserva manual (págs. 66 e 71; a pág. 69 cita 10% — divergência no próprio manual)."}, {"id": "vazamento-cilindro", "titulo": "Cuidado com vazamentos na linha de vácuo", "pag": "72", "conteudo": "Procedimento de tirar ar do cilindro; MPC150; MPC580/680; concorrência."}, {"id": "t9", "titulo": "Teste 9 – Vazamento no sistema de leite", "pag": "73-75", "conteudo": "Limite (10+2n) L/min, n = nº de conjuntos. 9.1 fluxo com sistema de leite conectado; 9.2 desconectado; 9.3 diferença. Exemplo 24 conjuntos: 10+2×24 = 58 LPM máximo."}, {"id": "t10", "titulo": "Teste 10 – Bomba de vácuo", "pag": "76", "conteudo": "Capacidade ≥ 95% da informada pelo fabricante. Cadastro: marca/modelo, RPM e capacidade do fabricante; fluxo em vácuo de trabalho; fluxo de placa a 50 kPa; fluxo corrigido; medição de RPM; teste de capacidade; pressão no escapamento (ponto Pe) não pode passar de 5 kPa positivos."}, {"id": "t11", "titulo": "Teste 11 – Vazamento na linha de vácuo", "pag": "77", "conteudo": "Vazamento < 5% da produção da bomba. Usa o fluxo em vácuo de trabalho na entrada da(s) bomba(s) (somar todas) e o fluxo com a linha de leite desconectada; resultado em % da capacidade. Não aparece automaticamente."}, {"id": "t12", "titulo": "Teste 12 – Fluxo de ar na mangueira de leite", "pag": "79-81", "conteudo": "Avalia o ar disponível para ordenha a 5 kPa abaixo do vácuo de trabalho, ponto a ponto. Segurar o campo para pular para um ponto. Medições de fluxo não podem ser simultâneas. Resumo mostra leituras, aprovações e reprovações; reprovação abre tela com possíveis causas."}, {"id": "t13", "titulo": "Teste 13 – Vácuo baixo (DuoVac)", "pag": "82, 83", "conteudo": "DuoVac forçado para vácuo alto. Aprovado entre 30 e 36 kPa; abaixo de 30 ou acima de 36 reprova. Resultado também no WPS. Salvar no VPR ou Salvar/Enter no WPS para ir ao próximo ponto."}, {"id": "t14", "titulo": "Teste 14 – Vazamento nos coletores", "pag": "84, 85", "conteudo": "Avalia entrada de ar e vazamentos nos coletores e a válvula shut-off (corte), se tiver extrator. Dicas: desligar a pulsação, quebrar a mangueira dupla de vácuo, usar mangueira de silicone 16 mm."}, {"id": "t15", "titulo": "Teste 15 – Pulsação", "pag": "86-92", "conteudo": "Avalia todos os pulsadores: estabilidade do vácuo na câmara, frequência, relação, fases A-D, Bdrop, Limp e balanço. Conectar o WPS no tubo curto de pulsação mais distante da entrada de leite; Gravar; não abrir vários tubos curtos. Configuração: curvas P1/P2 separadas por 10 kPa ou juntas, valores em ms ou % (vale para todos os gráficos). Visão geral mostra todos os postos. Tempo base: 3,2 s (padrão 1,6 s, só no pulsador atual). Expandir gráfico. Salvar só após a pulsação estabilizar (Salvar/Entrar no WPS)."}, {"id": "t16", "titulo": "Teste 16 – Queda de vácuo na pulsação", "pag": "93", "conteudo": "Queda na câmara de pulsação < 2 kPa: menor dos valores máximos na câmara comparado ao vácuo de trabalho (unidade final). Calculado automaticamente, não aparece ao usuário."}, {"id": "t17-18", "titulo": "Testes 17 e 18 – Anotações e Recomendações/Ações", "pag": "94, 95", "conteudo": "Texto em várias linhas: Gravar, teclado do VPR ou externo, Enter = nova linha, ícone para salvar e fechar."}, {"id": "finalizar", "titulo": "Finalizar o teste ISO", "pag": "96", "conteudo": "Depois de finalizado não aceita novas leituras nem edição. Power/Esc para voltar → Stop → confirmar. Mostra arquivo de teste, nome da fazenda, início e fim, testes aprovados e reprovados."}];
+const MPC_TOC=[["Medidas de segurança", 3], ["Descrição geral", 5], ["MPC580:", 5], ["MPC680:", 6], ["MPC680 e MPC580 trabalhando em conjunto", 6], ["Operação com dois botões", 7], ["Dados do produto", 9], ["Número do artigo", 9], ["Controladores de ponto de ordenha", 9], ["Pontos de ordenha MP580", 10], ["Pontos de ordenha MPC680", 11], ["Pontos de ordenha MidiLine", 11], ["Pontos de ordenha AlfaDast", 13], ["Pontos de ordenha MP780", 14], ["Kit de botão remoto", 14], ["Dados técnicos", 15], ["Planejamento", 17], ["Layout para salas de ordenha com níveis de função diferentes", 17], ["Salas de ordenha espinha de peixe e paralelas", 17], ["Escolhas possíveis e número de unidades exigidas de MPC680", 21], ["Salas de ordenha MidiLine", 22], ["Escolhas possíveis e número de unidades exigidas de MPC680", 23], ["Salas de ordenha rotatórias", 24], ["Salas de ordenha rotatórias PR2100", 24], ["Salas de ordenha rotatórias HBR", 25], ["Número de unidades MPC680 exigidas", 25], ["Fontes de alimentação", 25], ["Isolamento de entrada de corrente alternada", 26], ["Linha de vácuo", 27], ["Montagem de equipamentos e tubulações abaixo da borda", 27], ["Tubulações para nebulização das tetas", 27], ["Filtragem central de ar", 27], ["Função", 29], ["Teclado do MPC680", 29], ["Botões do MPC680", 29], ["Teclado do MPC580", 32], ["Botões do 580", 32], ["Conexões externas", 36], ["Comparação das funcionalidades das unidades MPC", 39], ["MPC580/Geral", 41], ["Instalação", 41], ["MPC580 - Passa-cabos", 41], ["Botão para início remoto", 42], ["Montagem do MP580", 42], ["MPC680/Geral", 45], ["Instalação", 45], ["MPC680 Geral", 45], ["Configurações do portão", 46], ["Conexões do MPC680", 48], ["Montagem do MP680", 49], ["Esquema", 51], ["Esquema elétrico geral MPC580", 53], ["Esquema elétrico geral MPC680", 55], ["Esquema elétrico MPC580, P2100", 57], ["Esquema elétrico MPC680, P2100", 59], ["Iniciar", 61], ["Uso independente", 61], ["A partida inclui os seguintes passos:", 61], ["Programação dos endereços no cabo de comunicação Alcom", 63], ["Programe os endereços corretos das unidades MPC680", 65], ["Configure o endereço e aplicativo ALCOM para a unidade MPC580", 65], ["A. Restauração da unidade MPC580", 65], ["B. Programação do endereço correto", 66], ["C. Programação do aplicativo", 67], ["Checagem da configuração", 67], ["Mapeamento dos pontos de ordenha", 68], ["Verificação do mapeamento", 69], ["Configuração das unidades MPC", 69], ["Para configurar uma unidade MPC", 70], ["Verificação da configuração", 71], ["Configurações recomendadas", 71], ["paralelas", 73], ["Configurações utilizadas em MidiLine", 74], ["Configurações utilizadas em salas de ordenha rotatórias PER e HBR", 76], ["usuário dotada de dois botões e duas lâmpadas", 78], ["Tabelas de configuração", 78], ["Funções comuns a todas as configurações", 78], ["Tabela de configurações para MPC680", 79], ["Configuração da sala de ordenha no sistema ALPRO", 84], ["Programação dos parâmetros do MPC680", 84], ["F62 - Parâmetros gerais", 85], ["F62 – Opções", 86], ["F63 - Parâmetros gerais", 91], ["F63 – Limites, temporizadores, e opções", 93], ["Calibração do MM15", 97], ["F88 - Calibração", 98], ["F89 - Verificar calibração", 99], ["Operação", 101], ["Introdução", 101], ["Ordenha normal", 102], ["Descrição do programa", 103], ["Navegação nos menus", 103], ["Em modo de ordenha com sistema", 104], ["MPC680", 104], ["MPC580", 105], ["Em modo de ordenha, uso independente", 106], ["MPC680", 106], ["MPC580", 106], ["Em modo de espera", 107], ["MPC680", 107], ["MPC580", 107], ["Mensagens no display", 107], ["Controle remoto", 110], ["Como utilizar a conexão remota", 110], ["Comandos F", 112], ["Comandos F que podem ser utilizados durante uma sessão de ordenha", 112], ["F1 - Vá para o modo de ordenha", 114], ["F2 - Vá para o modo de espera", 115], ["F3 - Produção de leite", 115], ["F4 - Confirmação local", 115], ["F5 - Confirmação de linha", 115], ["F6 - Número da vaca/produção de leite", 115], ["F8 - Desativa retração", 116], ["F71 - Vá para o modo de ordenha", 116], ["F72 - Vá para o modo de espera", 116], ["F82 - Modo de limpeza local", 116], ["F444 - Parar distribuição", 117], ["F83 - Desativar fotocélula de entrada", 117], ["F84 - Abrir/fechar portões principais", 117], ["F85 - Fim das vacas", 118], ["F86 - Saída bloqueada", 118], ["F-100 - Vaca não ordenhada completamente", 119], ["F101 - Parada de plataforma", 120], ["F840 - Abre todos os portões", 120], ["Como definir o estado da vaca com os comandos F", 120], ["F371-F374 - Estado da vaca", 121], ["F371 - Estado Não ordenhar", 123], ["Informações fornecidas pelos vários comandos F", 124], ["F611 - Mostrar hora", 125], ["F94 - Dados de teteira", 125], ["F7 - Mostrar número do grupo", 126], ["F11 - Transponder / número do grupo", 126], ["F43 - Mostra último transponder somente leitura", 127], ["F13 - Função ler/digitar data do parto", 127], ["F45 - Estado reprodutivo no MPC680", 128], ["F30 - Resumo da ordenha", 129], ["F31 - Ordenha atual somente leitura", 129], ["F32 - Produções de leite de ontem e de hoje função somente leitura", 130], ["F39 - Produção esperada de leite somente leitura", 131], ["F21 - Função ler/digitar dados da ração", 131], ["Dados não disponíveis", 132], ["F22 - Alimentação consumida somente leitura", 132], ["Calibração de alimentação em sala de ordenha por comandos F", 132], ["F442 - Dados da calibração", 133], ["F443 - Início da calibração", 133], ["F444 - Parar distribuição", 133], ["F449 - Início de calibração em um lado", 133], ["Ordenha com dois botões remotos", 134], ["Ordenha", 134], ["Parar de ordenhar manualmente", 134], ["Sobreposição de ordenha bloqueada", 134], ["Preparação para limpeza", 135], ["Controlador de ponto de ordenha DeLaval MPC680", 137], ["Operação", 137], ["Iniciar sessão de ordenha no MPC680", 137], ["Abrir portão de entrada", 137], ["Fechar portão de entrada", 138], ["Posicionamento da viga dianteira", 138], ["Uma vaca entrou no ponto de ordenha com o MPC680", 138], ["Identificação da vaca", 138], ["Display", 138], ["Atenções", 138], ["Não ordenhar", 138], ["Descartar o leite", 139], ["Tratar a vaca", 139], ["Separar a vaca", 139], ["Alarme de alimentação", 139], ["Baixa produção", 139], ["Fase de ordenha", 140], ["Códigos de atenção", 140], ["Insira os avisos de estado e os códigos de atenção", 140], ["Vácuo baixo a alto forçado", 141], ["Controle manual", 141], ["Monitoramento da condutividade", 141], ["Monitoramento sanguíneo", 142], ["Detecção de coice", 143], ["Detecção de bloqueio no respiradouro de ar", 144], ["Detecção de vazamentos de ar", 145], ["Interrupção de comunicação", 145], ["Ordenhar a vaca", 146], ["O uso de botões durante a ordenha", 146], ["Modo manual padrão", 147], ["Confirmar lugar vazio", 147], ["Mostrar a vaca no lado passivo", 147], ["Parada de plataforma", 147], ["Vaca não ordenhada completamente", 148], ["Elevar a barra de retenção", 148], ["Dispensar uma porção extra.", 148], ["Retrair conjunto de ordenha / parar ordenha", 149], ["Quando todas as vacas de uma partida tiverem sido ordenhadas", 149], ["Produção de leite confirmada", 149], ["Encerrar a sessão de ordenha", 149], ["Exibir mensagens durante a ordenha", 150], ["Exibir mensagens quando o MM27BC é utilizado", 151], ["Controlador de ponto de ordenha DeLaval MPC580", 153], ["Operação", 153], ["Iniciar sessão de ordenha no MPC580", 153], ["Navegação nos menus", 153], ["Uma vaca entrou no ponto de ordenha com o MPC580", 154], ["Identificação da vaca", 154], ["gerenciamento. Seu número é o mostrado no display.", 154], ["Display", 154], ["Atenções", 154], ["Não ordenhar", 155], ["Descartar o leite", 155], ["Separar a vaca", 155], ["Baixa produção", 155], ["Fase de ordenha", 155], ["Códigos de atenção, tratar vaca e alarme de alimentação", 156], ["Códigos de atenção", 156], ["Tratar a vaca", 157], ["Alarme de alimentação", 157], ["Vácuo baixo a alto forçado", 157], ["Controle manual", 157], ["Monitoramento da condutividade", 157], ["Monitoramento sanguíneo", 158], ["Detecção de coice", 160], ["Detecção de bloqueio no respiradouro de ar", 160], ["Detecção de vazamentos de ar", 161], ["Ordenhar a vaca", 162], ["O uso de botões durante a ordenha", 162], ["Modo manual padrão", 163], ["Retrair conjunto de ordenha / parar ordenha", 163], ["Confirmar lugar vazio", 163], ["Mostrar a vaca no lado passivo", 164], ["Parada de plataforma", 164], ["Vaca não ordenhada completamente", 164], ["Elevar a barra de retenção", 164], ["Dispensar uma porção extra.", 165], ["Produção de leite confirmada", 165], ["Quando todas as vacas de uma partida tiverem sido ordenhadas", 165], ["Encerrar a sessão de ordenha", 165], ["Exibir mensagens durante a ordenha", 166], ["Exibir mensagens quando o MM27BC é utilizado", 167], ["Serviço", 169], ["A cada 6 meses ou após 2500 ordenhas", 169], ["Uma vez por ano ou a cada 1500 horas", 171], ["Pulsador", 171], ["Cilindro ACR", 171], ["Substituição da placa eletrônica do MPC580", 171], ["Carregamento de uma nova versão de programa", 172], ["Verifique a página de aplicativos no MPC680 ou MPC580 remoto", 172], ["Verificar página de aplicativos no MPC580", 173], ["Carregamento de um novo programa", 173], ["Carregar arquivos no Controlador de sistema", 173], ["Comandos F", 175], ["F0 - Bloqueio da memória", 175], ["F9 - Abrir memória", 175], ["F64 - Retardo de vácuo alto", 175], ["F75 - Modo local", 176], ["F87 - Teste com água", 176], ["F91 - Programar os parâmetros padrão", 176], ["F95 - Software de reinicialização", 176], ["F97 - versão INICIALIZAÇÃO", 177], ["Solução de problemas", 179], ["Estado do MPC", 179], ["Verifique se o MPC possui a configuração correta", 181], ["F78 - Verificação da configuração", 181], ["F79 - Mostrar endereço do MPC", 182], ["MPC680 - Modo de teste", 182], ["F76 - Modo de teste", 182], ["F901 - Desvio do medidor de leite", 185], ["F902↑ - Teste de calibração", 185], ["Lista de parâmetros corrompida do MPC580 e MPC680", 186], ["Como identificar o problema", 186], ["Como solucionar o problema no MPC680", 187], ["Como solucionar o problema no MPC580", 188], ["Como identificar o problema", 189], ["Como solucionar o problema no MPC580", 189]];
+
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const hlq=(t,q)=>{t=esc(t);const ws=norm(q).split(/\s+/).filter(w=>w.length>1);if(!ws.length)return t;
+  const src=norm(t);let out='',i=0;const re=new RegExp(ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');let m;
+  while((m=re.exec(src))){out+=t.slice(i,m.index)+'<mark>'+t.slice(m.index,m.index+m[0].length)+'</mark>';i=m.index+m[0].length}return out+t.slice(i)};
+const rBox=$('#rBox'),rq=$('#rq');let rT=null;
+const perguntar=t=>{ta.value=t;$('#asst').scrollIntoView({behavior:'smooth'});ta.focus()};
+function setEq(k){
+  EQ=k;rq.value='';
+  if(k==='vpr200'){$('#rTitle').textContent='VPR200 · Teste ISO';$('#rLead').textContent='Limites, fórmulas e passo a passo do teste ISO (ISO 5707/6690) no VPR200 e WPS. Cada item mostra a página do treinamento.';rq.placeholder='Buscar: Limp, reserva efetiva, Vm, DuoVac…';vpr('')}
+  if(k==='mpc'){$('#rTitle').textContent='MPC580 / MPC680';$('#rLead').textContent='Manual de configuração dos controladores de ponto de ordenha: comandos F, parâmetros, configurações e solução de problemas. Busque por palavra ou toque num capítulo.';rq.placeholder='Buscar: F63, ERR4, senha, pós-ordenha…';mpc('')}
+  const msgs={c200:'Qual é o problema na C200? Ex.: “mostrador com AL 41 e a água não sobe”.',vpr200:'Pergunte sobre o teste ISO. Ex.: “limite do Limp?” ou “reserva efetiva para 16 conjuntos”.',mpc:'Pergunte sobre o MPC580/680. Ex.: “o que é ERR4?” ou “como mudar o tempo de pós-ordenha?”.'};
+  if(H.length===0)log.firstElementChild.textContent='Olá! '+msgs[k];
+}
+function vpr(q){
+  const n=norm(q),list=VPR.filter(t=>!n||n.split(/\s+/).every(w=>norm(t.titulo+' '+t.conteudo).includes(w)));
+  $('#rCount').textContent=q?`${list.length} resultado${list.length===1?'':'s'}`:`${VPR.length} tópicos`;
+  rBox.innerHTML=list.length?`<p class="rnote">Fonte: treinamento “Grupo Energia – DeLaval · Bloco E – VPR200 – Teste ISO” (29/08/2022). As páginas são do PDF.</p><div class="rlist">${list.map(t=>`<div class="rc"><h3>${hlq(t.titulo,q)} <span class="pg">pág. ${esc(t.pag)}</span></h3><p>${hlq(t.conteudo,q)}</p><button class="lk" data-ask="${esc(t.titulo)}">Perguntar ao assistente →</button></div>`).join('')}</div>`:`<div class="empty"><div><b>Nada encontrado</b>Tente outra palavra ou pergunte ao assistente.</div></div>`;
+}
+async function mpcCall(body){const r=await fetch(API+'tecnico-notas',{method:'POST',headers:{'Content-Type':'application/json','x-consulta':'manual'},body:JSON.stringify({manual:'mpc580-680',...body})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));return d.paginas||[]}
+const pagCard=(p,q)=>`<div class="rc"><h3>Página ${p.pag} <span class="pg">PDF pág. ${p.pdf}</span></h3><p>${hlq(p.texto,q)}</p><button class="lk" data-ask="${esc('Sobre a pág. '+p.pag+' do manual MPC580/680: ')}">Perguntar ao assistente →</button></div>`;
+async function mpc(q){
+  if(!q){
+    $('#rCount').textContent=`${MPC_TOC.length} itens no índice`;
+    rBox.innerHTML=`<p class="rnote">Fonte: “Controladores de ponto de ordenha DeLaval MPC580 e MPC680” (2010). Os números são as páginas impressas no manual; no arquivo PDF some 12. Esquemas elétricos e figuras só aparecem no PDF.</p><div class="toc">${MPC_TOC.map(([t,p])=>`<button data-pag="${p}"><span>${esc(t)}</span><span>pág. ${p}</span></button>`).join('')}</div>`;return}
+  $('#rCount').textContent='Buscando…';
+  try{const ps=await mpcCall({q});$('#rCount').textContent=`${ps.length} página${ps.length===1?'':'s'} encontrada${ps.length===1?'':'s'}`;
+    rBox.innerHTML=ps.length?`<div class="rlist">${ps.map(p=>pagCard(p,q)).join('')}</div>`:`<div class="empty"><div><b>Nada encontrado</b>Tente o número do comando (F62, F79) ou outra palavra.</div></div>`}
+  catch(err){$('#rCount').textContent='';rBox.innerHTML=`<p class="msgline err">${esc(err.message)}</p>`}
+}
+rq.addEventListener('input',()=>{clearTimeout(rT);const q=rq.value.trim();if(EQ==='vpr200')vpr(q);else rT=setTimeout(()=>mpc(q),400)});
+rBox.addEventListener('click',async e=>{
+  const a=e.target.closest('[data-ask]');if(a){perguntar(a.dataset.ask+' ');return}
+  const b=e.target.closest('[data-pag]');if(!b)return;
+  const p=+b.dataset.pag;rBox.innerHTML='<p class="msgline">Carregando página…</p>';
+  try{const ps=await mpcCall({pag:p});rBox.innerHTML=`<button class="btn sec" data-back>← Índice</button><div class="rlist" style="margin-top:14px">${ps.length?ps.map(x=>pagCard(x,'')).join(''):'<p class="msgline">Página sem texto (figura ou esquema). Abra no PDF.</p>'}</div>`}
+  catch(err){rBox.innerHTML=`<button class="btn sec" data-back>← Índice</button><p class="msgline err">${esc(err.message)}</p>`}
+  scrollTo({top:rBox.offsetTop-20});
+});
+rBox.addEventListener('click',e=>{if(e.target.closest('[data-back]'))mpc('')});
+
+
+/* Envio de formulários sem submissão nativa (pré-visualizações isoladas bloqueiam o submit) */
+const enviar=f=>{if(f.reportValidity())f.dispatchEvent(new Event('submit',{cancelable:true}))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.form||b.type!=='submit')return;e.preventDefault();enviar(b.form)},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.tagName!=='INPUT'||!t.form||t.type==='search'&&!t.form)return;e.preventDefault();enviar(t.form)},true);
+
+/* ---------- início ---------- */
+function homeRefresh(){if(!LS.get('td_tecnico'))LS.set('td_tecnico','Thiago')}
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='nova'){N.novaCom({});return}view(g);if(g==='asst')setTimeout(()=>ta.focus(),50)});
+let hT=null,hSeq=0,hMpc=[],hNotas=[];
+$('#hq').addEventListener('input',()=>{clearTimeout(hT);hT=setTimeout(()=>homeSearch($('#hq').value.trim()),300)});
+const hsec=(t,c,items)=>items.length?`<div class="hsec"><h3>${t}</h3>${items.join('')}</div>`:'';
+async function homeSearch(q){
+  const res=$('#hRes'),tl=$('#tiles'),seq=++hSeq;
+  if(!q){res.hidden=true;tl.hidden=false;return}
+  tl.hidden=true;res.hidden=false;
+  const ws=norm(q).split(/\s+/).filter(Boolean),has=t=>{const x=norm(t),y=x.replace(/\s/g,'');return ws.every(w=>x.includes(w)||y.includes(w))};
+  const al=D.filter(d=>has(JSON.stringify(d))).slice(0,6),vp=VPR.map((t,i)=>[t,i]).filter(([t])=>has(t.titulo+' '+t.conteudo)).slice(0,5);
+  const local=hsec('C200 · alarmes e sintomas','#ef4444',al.map(d=>`<button class="hr" style="--c:#ef4444" data-al="${d.id}"><b>${d.code?d.code.replace('AL','AL ')+' · ':''}${hlq(d.t,q)}</b><span>${esc(d.m)}</span></button>`))
+    +hsec('VPR200 · Teste ISO','#22c55e',vp.map(([t,i])=>`<button class="hr" style="--c:#22c55e" data-vp="${i}"><b>${hlq(t.titulo,q)} <span class="pg" style="display:inline">pág. ${esc(t.pag)}</span></b><span>${hlq(t.conteudo,q)}</span></button>`));
+  const ia=`<button class="hr" style="--c:#a78bfa" data-ia="1"><b>✨ Perguntar à IA</b><span>“${esc(q)}” — resposta com base nos manuais, citando a página</span></button>`;
+  const draw=(extra,loading)=>{res.innerHTML=ia+(local+extra);if(loading)res.insertAdjacentHTML('beforeend','<p class="msgline">Buscando no MPC580/680'+(N.temCodigo()?' e nas anotações':'')+'…</p>')};
+  draw('',true);
+  const [m,n]=await Promise.all([mpcCall({q}).catch(()=>[]),N.buscar(q)]);
+  if(seq!==hSeq)return;hMpc=m;hNotas=n;
+  draw(hsec('MPC580 / 680','#38bdf8',m.slice(0,5).map((p,i)=>`<button class="hr" style="--c:#38bdf8" data-mp="${i}"><b>Página ${p.pag} <span class="pg" style="display:inline">PDF ${p.pdf}</span></b><span>${hlq(p.texto.replace(/\s+/g,' '),q)}</span></button>`))
+      +hsec('Anotações','#f97316',n.map((x,i)=>`<button class="hr" style="--c:#f97316" data-nt="${i}"><b>${hlq(x.titulo||'(sem título)',q)}</b><span>${esc([x.cliente,x.equipamento,x.data_servico&&x.data_servico.split('-').reverse().join('/')].filter(Boolean).join(' · '))}</span></button>`)),false);
+}
+$('#hRes').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const q=$('#hq').value.trim();
+  if(b.dataset.ia){view('asst');ta.value=q;form.dispatchEvent(new Event('submit',{cancelable:true}))}
+  else if(b.dataset.al){view('c200');open(b.dataset.al,true)}
+  else if(b.dataset.vp){view('vpr200');rq.value=VPR[+b.dataset.vp].titulo;vpr(rq.value)}
+  else if(b.dataset.mp){const p=hMpc[+b.dataset.mp];view('mpc');rBox.innerHTML=`<button class="btn sec" data-back>← Índice</button><div class="rlist" style="margin-top:14px">${pagCard(p,q)}</div>`}
+  else if(b.dataset.nt){N.abrir(hNotas[+b.dataset.nt])}
+});
+
+fromHash();
+}
+</script>
+</body>
+</html>
