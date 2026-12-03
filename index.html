@@ -475,6 +475,7 @@ function infoFor(t){
 }
 const causes=()=>st.d.ask?(st.br==null?[]:st.d.ask.o[st.br].c):st.d.c;
 
+const PGC={al1:[217,225],al2:[217,226],al5:[217],al8:[217],al9:[218],al10:[218,223],al14:[218,226],al15:[218],al16:[218],al17:[218,224],al18:[218,225],al41:[219,223],al42:[219,224],al43:[219,223],pulsacao:[224],dreno:[225],semdreno:[225],trombone:[226],apagado:[220],naoinicia:[201],temperatura:[213],dose:[211],parametros:[212]};
 function open(id,scroll){
   const d=D.find(x=>x.id===id);if(!d)return;
   st={d,br:null,cur:0,skip:new Set(),ok:null,info:null};
@@ -488,7 +489,7 @@ function open(id,scroll){
 function render(){
   if(!st){diag.innerHTML=`<div class="wrap empty"><div><b>1 · Leia o código</b>LED de alarme piscando? Pressione Select até ele acender: o mostrador mostra o código (o mais baixo, se houver vários).</div><div><b>2 · Siga as causas</b>Elas estão na ordem do manual. Teste, marque “Resolveu” ou passe para a próxima.</div><div><b>3 · Desative e teste</b>Pressione Clear para desativar o alarme e rode uma limpeza de teste.</div></div>`;return}
   const d=st.d,cs=causes(),done=st.skip.size+(st.ok!=null?1:0);
-  let h=`<div class="wrap"><div class="dh">${d.sym?'':`<span class="mini">${d.code.replace('AL','AL ')}</span>`}<div><h2>${d.t}</h2><p>${d.m}</p>${d.run?`<p class="run">${d.run}</p>`:''}</div></div>`;
+  let h=`<div class="wrap"><div class="dh">${d.sym?'':`<span class="mini">${d.code.replace('AL','AL ')}</span>`}<div><h2>${d.t}</h2><p>${d.m}</p>${d.run?`<p class="run">${d.run}</p>`:''}${(PGC[d.id]||[]).length?`<p class="mpg">${PGC[d.id].map(p=>`<button class="pgb" data-m="c200" data-p="${p}">🖼 Manual ${MAN.c200.lbl(p)}</button>`).join(' ')}</p>`:''}</div></div>`;
   if(d.danger)h+=`<p class="alert">${d.danger}</p>`;
   if(d.ask)h+=`<div class="ask"><h3>${d.ask.q}</h3>${d.ask.o.map((o,i)=>`<button data-br="${i}" aria-pressed="${st.br===i}" style="${st.br===i?'background:var(--acc);color:var(--card)':''}">${o.l}</button>`).join('')}</div>`;
   if(cs.length){
@@ -579,7 +580,7 @@ const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function reduzir(file,max=1600,q=.82){return new Promise((ok,err)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',q);ok({media_type:'image/jpeg',data:d.split(',')[1],url:d})};im.onerror=()=>{URL.revokeObjectURL(u);err(new Error('imagem inválida'))};im.src=u})}
 
 /* ---------- páginas dos manuais (imagens) ---------- */
-const MAN={vpr:{n:98,nome:'VPR200 · Teste ISO',lbl:p=>`pág. ${p}`},mpc:{n:204,nome:'MPC580/680',lbl:p=>p>12?`pág. ${p-12} · PDF ${p}`:`PDF ${p}`}};
+const MAN={c200:{n:228,nome:'C200 / C200 Combi',lbl:p=>p>10?`pág. ${p-10} · PDF ${p}`:`PDF ${p}`},vpr:{n:98,nome:'VPR200 · Teste ISO',lbl:p=>`pág. ${p}`},mpc:{n:204,nome:'MPC580/680',lbl:p=>p>12?`pág. ${p-12} · PDF ${p}`:`PDF ${p}`}};
 const pgSrc=(m,p)=>`paginas/${m}/${p}.jpg`;
 const pg1=s=>parseInt(String(s).match(/\d+/)?.[0]||'1',10);
 let pvM='vpr',pvP=1;
@@ -592,11 +593,13 @@ addEventListener('keydown',e=>{if($('#pv').hidden)return;if(e.key==='Escape')$('
 document.addEventListener('click',e=>{const b=e.target.closest('[data-m][data-p]');if(!b)return;e.preventDefault();e.stopPropagation();verPag(b.dataset.m,b.dataset.p)},true);
 // cita "pág. N" nas respostas → link para a imagem da página
 function citas(t){const out=[];for(const ln of String(t).split('\n')){
-  if(/MPC/i.test(ln)){const m=ln.match(/PDF\s*p[áa]g\.?\s*(\d+)/i);if(m)out.push(['mpc',+m[1]]);else{const k=ln.match(/p[áa]g\.?\s*(\d+)/i);if(k)out.push(['mpc',+k[1]+12])}}
+  const om=/MPC/i.test(ln)?['mpc',12]:/C\s?200/i.test(ln)&&/p[áa]g/i.test(ln)?['c200',10]:null;
+  if(om){const m=ln.match(/PDF\s*p[áa]g\.?\s*(\d+)/i);if(m)out.push([om[0],+m[1]]);else{const k=ln.match(/p[áa]g\.?\s*(\d+)/i);if(k)out.push([om[0],+k[1]+om[1]])}}
   else if(/VPR|ISO/i.test(ln)&&/p[áa]g/i.test(ln)){for(const k of ln.matchAll(/p[áa]gs?\.?\s*([\d\s,\-–e]+)/gi))for(const n of k[1].match(/\d+/g)||[])out.push(['vpr',+n])}}
   return out}
 function linkPags(h){return h.split('\n').map(ln=>{
-  if(/MPC/i.test(ln)){if(/PDF\s*p[áa]g/i.test(ln))return ln.replace(/(PDF\s*p[áa]g\.?\s*)(\d+)/gi,(_,a,n)=>`<button class="pgl" data-m="mpc" data-p="${n}">${a}${n}</button>`);return ln.replace(/(p[áa]g\.?\s*)(\d+)/i,(_,a,n)=>`<button class="pgl" data-m="mpc" data-p="${+n+12}">${a}${n}</button>`)}
+  const om=/MPC/i.test(ln)?['mpc',12]:/C\s?200/i.test(ln)&&/p[áa]g/i.test(ln)?['c200',10]:null;
+  if(om){if(/PDF\s*p[áa]g/i.test(ln))return ln.replace(/(PDF\s*p[áa]g\.?\s*)(\d+)/gi,(_,a,n)=>`<button class="pgl" data-m="${om[0]}" data-p="${n}">${a}${n}</button>`);return ln.replace(/(p[áa]g\.?\s*)(\d+)/i,(_,a,n)=>`<button class="pgl" data-m="${om[0]}" data-p="${+n+om[1]}">${a}${n}</button>`)}
   if(/VPR|ISO/i.test(ln))return ln.replace(/(p[áa]gs?\.?\s*)(\d+)/gi,(_,a,n)=>`<button class="pgl" data-m="vpr" data-p="${n}">${a}${n}</button>`);
   return ln}).join('\n')}
 function refThumbs(el,txt,extra){
@@ -737,7 +740,7 @@ function vpr(q){
   $('#rCount').textContent=q?`${list.length} resultado${list.length===1?'':'s'}`:`${VPR.length} tópicos`;
   rBox.innerHTML=list.length?`<p class="rnote">Fonte: treinamento “Grupo Energia – DeLaval · Bloco E – VPR200 – Teste ISO” (29/08/2022). As páginas são do PDF.</p><div class="rlist">${list.map(t=>`<div class="rc"><h3>${hlq(t.titulo,q)} <button class="pgb" data-m="vpr" data-p="${pg1(t.pag)}">pág. ${esc(t.pag)}</button></h3><p>${hlq(t.conteudo,q)}</p><button class="vp" data-m="vpr" data-p="${pg1(t.pag)}">🖼 Ver página</button><button class="lk" data-ask="${esc(t.titulo)}">Perguntar ao assistente →</button></div>`).join('')}</div>`:`<div class="empty"><div><b>Nada encontrado</b>Tente outra palavra ou pergunte ao assistente.</div></div>`;
 }
-async function mpcCall(body){const r=await fetch(API+'tecnico-notas',{method:'POST',headers:{'Content-Type':'application/json','x-consulta':'manual'},body:JSON.stringify({manual:'mpc580-680',...body})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));return d.paginas||[]}
+async function mpcCall(body,manual){const r=await fetch(API+'tecnico-notas',{method:'POST',headers:{'Content-Type':'application/json','x-consulta':'manual'},body:JSON.stringify({manual:manual||'mpc580-680',...body})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));return d.paginas||[]}
 const pagCard=(p,q)=>`<div class="rc"><h3>Página ${p.pag} <button class="pgb" data-m="mpc" data-p="${p.pdf}">PDF pág. ${p.pdf}</button></h3><p>${hlq(p.texto,q)}</p><button class="vp" data-m="mpc" data-p="${p.pdf}">🖼 Ver página</button><button class="lk" data-ask="${esc('Sobre a pág. '+p.pag+' do manual MPC580/680: ')}">Perguntar ao assistente →</button></div>`;
 async function mpc(q){
   if(!q){
@@ -780,11 +783,11 @@ async function homeSearch(q){
   const local=hsec('C200 · alarmes e sintomas','#ef4444',al.map(d=>`<button class="hr" style="--c:#ef4444" data-al="${d.id}"><b>${d.code?d.code.replace('AL','AL ')+' · ':''}${hlq(d.t,q)}</b><span>${esc(d.m)}</span></button>`))
     +hsec('VPR200 · Teste ISO','#22c55e',vp.map(([t,i])=>`<button class="hr" style="--c:#22c55e" data-vp="${i}"><b>${hlq(t.titulo,q)} <span class="pg" style="display:inline">pág. ${esc(t.pag)}</span></b><span>${hlq(t.conteudo,q)}</span></button>`));
   const ia=`<button class="hr" style="--c:#a78bfa" data-ia="1"><b>✨ Perguntar à IA</b><span>“${esc(q)}” — resposta com base nos manuais, citando a página</span></button>`;
-  const draw=(extra,loading)=>{res.innerHTML=ia+(local+extra);if(loading)res.insertAdjacentHTML('beforeend','<p class="msgline">Buscando no MPC580/680'+(N.temCodigo()?' e nas anotações':'')+'…</p>')};
+  const draw=(extra,loading)=>{res.innerHTML=ia+(local+extra);if(loading)res.insertAdjacentHTML('beforeend','<p class="msgline">Buscando nos manuais'+(N.temCodigo()?' e nas anotações':'')+'…</p>')};
   draw('',true);
-  const [m,n]=await Promise.all([mpcCall({q}).catch(()=>[]),N.buscar(q)]);
+  const [m,n,c]=await Promise.all([mpcCall({q}).catch(()=>[]),N.buscar(q),mpcCall({q},'c200').catch(()=>[])]);
   if(seq!==hSeq)return;hMpc=m;hNotas=n;
-  draw(hsec('MPC580 / 680','#38bdf8',m.slice(0,5).map((p,i)=>`<button class="hr" style="--c:#38bdf8" data-mp="${i}"><b>Página ${p.pag} <span class="pg" style="display:inline">PDF ${p.pdf}</span></b><span>${hlq(p.texto.replace(/\s+/g,' '),q)}</span></button>`))
+  draw(hsec('C200 · manual','#ef4444',c.slice(0,4).map(p=>`<button class="hr" style="--c:#ef4444" data-m="c200" data-p="${p.pdf}"><b>Página ${p.pag} <span class="pg" style="display:inline">PDF ${p.pdf}</span></b><span>${hlq(p.texto.replace(/\s+/g,' '),q)}</span></button>`))+hsec('MPC580 / 680','#38bdf8',m.slice(0,5).map((p,i)=>`<button class="hr" style="--c:#38bdf8" data-mp="${i}"><b>Página ${p.pag} <span class="pg" style="display:inline">PDF ${p.pdf}</span></b><span>${hlq(p.texto.replace(/\s+/g,' '),q)}</span></button>`))
       +hsec('Anotações','#f97316',n.map((x,i)=>`<button class="hr" style="--c:#f97316" data-nt="${i}"><b>${hlq(x.titulo||'(sem título)',q)}</b><span>${esc([x.cliente,x.equipamento,x.data_servico&&x.data_servico.split('-').reverse().join('/')].filter(Boolean).join(' · '))}</span></button>`)),false);
 }
 $('#hRes').addEventListener('click',e=>{
